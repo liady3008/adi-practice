@@ -2,13 +2,14 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adi's Sparkle World</title>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#ff5fa2;--pink2:#ffd6e8;--lav:#9d7bff;--lav2:#ece6ff;--ink:#4a2c6b}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+body{height:100dvh}
 body{display:flex;flex-direction:column;font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff0f7,#f0e9ff 55%,#e6fbf5)}
 header{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 14px;background:#ffffffcc;box-shadow:0 3px 12px #b39cff33}
 .logo{font-family:Pacifico,cursive;font-size:30px;line-height:1.2;background:linear-gradient(90deg,var(--pink),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
@@ -18,7 +19,12 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--pink),#ff8fc0);border-color:var(--pink);color:#fff}
 main{flex:1;min-height:0}
 iframe{display:block;width:100%;height:100%;border:0;background:transparent}
-@media(max-width:520px){.logo{font-size:24px}.tab{font-size:15px;padding:6px 14px}}
+@media(max-width:600px){
+  header{order:2;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--lav2);box-shadow:none;background:#fffffff2}
+  .logo{display:none}
+  nav{width:100%;gap:6px}
+  .tab{flex:1;border-radius:14px;padding:10px 6px;font-size:16px;min-height:48px}
+}
 </style>
 </head>
 <body>
@@ -32,7 +38,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:transparent}
 /* כדי להוסיף מקצוע חדש: מוסיפים שורה כאן וקובץ HTML באותו שם בתיקייה */
 const SUBJECTS=[
   {id:'science',label:'מדעים 🔬',src:'science.html'},
-  {id:'english',label:'אנגלית 🦄',src:'english.html'}
+  {id:'english',label:'אנגלית 🔤',src:'english.html'}
 ];
 const tabs=document.getElementById('tabs'),main=document.getElementById('main');
 const frames={},btns={};

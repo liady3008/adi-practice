@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adi's English Sparkle World</title>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -78,12 +78,43 @@ body{margin:0;font-family:Rubik,system-ui,sans-serif;color:var(--ink);min-height
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .reset{background:none;border:0;color:#a994c9;font:inherit;font-size:12px;cursor:pointer;margin-top:26px;display:block;margin-inline:auto}
 @media(max-width:520px){.logo{font-size:46px}.stem{font-size:22px}.story{font-size:19px}}
+
+@keyframes pulse{50%{transform:scale(1.04)}}
+/* ---- עיצוב בוגר, מותאם לאייפון (סגנון Stories) ---- */
+body{min-height:100dvh}
+#app{max-width:560px;padding:calc(10px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
+.logo{font-size:44px}.sub{font-size:20px;font-weight:500;letter-spacing:.5px;color:var(--ink);margin-top:2px}
+.hero{padding:14px 0 6px}
+.bubble{background:transparent;box-shadow:none;padding:6px 4px;color:#6d5a8c}
+.btn{min-height:50px;font-size:17px}
+.pill{font-size:15px}
+.segs{display:flex;gap:4px;margin:2px 0 12px}
+.seg{flex:1;height:6px;border:0;padding:0;border-radius:4px;background:var(--lav2);cursor:pointer;position:relative}
+.seg::after{content:"";position:absolute;inset:-12px 0}
+.seg.done{background:var(--mint)}
+.seg.cur{background:var(--ink)}
+.seg.cur.done{background:linear-gradient(90deg,var(--mint),var(--ink))}
+.top .btn{min-height:44px;min-width:44px;padding:8px 16px}
+.card{border-radius:22px;padding:22px 16px;min-height:calc(100dvh - 270px);box-shadow:0 4px 18px #b39cff30}
+.stem{font-size:24px}
+.opts{grid-template-columns:1fr;gap:10px}
+.opt{min-height:58px;font-size:20px;border-radius:16px}
+.cols .opts{gap:10px}.cols .opt{font-size:18px;min-height:54px}
+.chip{min-height:52px;min-width:52px;border-radius:14px}
+.blank{min-height:40px}
+.speak{width:48px;height:48px}
+.qnav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#ffffffe6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--lav2);}
+.qnav .btn{flex:1;max-width:260px}
+.qnav .btn.alt{flex:0 0 auto;min-width:96px}
+.qnav{justify-content:center}
+.grid{grid-template-columns:1fr;gap:12px}
+.st{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:14px 16px;border-radius:20px}
+.st .ic{grid-row:span 3;font-size:34px;width:56px;height:56px;border-radius:16px;background:var(--lav2);display:flex;align-items:center;justify-content:center}
+.st h3{margin:0}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="bg">
-<span style="top:6%;right:8%">🦄</span><span style="top:22%;left:6%;animation-delay:1s">🌸</span><span style="top:48%;right:4%;animation-delay:2s">⭐</span><span style="top:70%;left:9%;animation-delay:3s">🎀</span><span style="top:86%;right:14%;animation-delay:1.5s">💖</span><span style="top:38%;left:42%;animation-delay:2.5s">✨</span>
-</div>
 <div id="app"></div>
 
 <script>
@@ -110,7 +141,7 @@ const TB=['am','is','are'];
 const BANK=['ninety','young','chess','together','a lot of','win','people'];
 
 const ST=[
-{id:'tobe',icon:'🌸',he:'אני, אתה, הם: am / is / are',en:'To be',q:[
+{id:'tobe',icon:'🔤',he:'אני, אתה, הם: am / is / are',en:'To be',q:[
  C('I ___ a pupil.',TB,'am','עם המילה I תמיד משתמשים במילה am'),
  C('The pupils ___ at school now.',TB,'are','התלמידים הם יותר מאחד, אז לוקחים are'),
  C("Julie's mother ___ at the supermarket.",TB,'is','אמא אחת היא she, אז לוקחים is'),
@@ -123,7 +154,7 @@ const ST=[
  C('You ___ a teacher.',TB,'are','עם you לוקחים are'),
  C('___ is my sister.',['He','She','They'],'She','אחות היא בת, אז she',{task:'בחרי את המילה החסרה'}),
  C('___ are at the park.',['I','He','We'],'We','are הולך עם we',{task:'בחרי את המילה החסרה'})]},
-{id:'short',icon:'🎀',he:'צורות מקוצרות: I\'m, He\'s, We\'re',en:'Short forms',q:[
+{id:'short',icon:'✂️',he:'צורות מקוצרות: I\'m, He\'s, We\'re',en:'Short forms',q:[
  M([['I am',"I'm"],['He is',"He's"],['She is',"She's"],['It is',"It's"]],'חברי כל צורה מלאה לצורה המקוצרת שלה'),
  M([['We are',"We're"],['You are',"You're"],['They are',"They're"]],'חברי כל צורה מלאה לצורה המקוצרת שלה'),
  C('He is my friend. → ___ my friend.',shuf(["He's","Hes'","H'es"],1),"He's",'הגרש (׳) מחליף את האות i במילה is',{task:'איך מקצרים?'}),
@@ -132,7 +163,7 @@ const ST=[
  C('It is my bag. → ___ my bag.',shuf(["It's","Its'","I'ts"],4),"It's",'הגרש מחליף את האות i',{task:'איך מקצרים?'}),
  C('We are at the park. → ___ at the park.',shuf(["We're","Wer'e","We'are"],5),"We're",'הגרש מחליף את האות a',{task:'איך מקצרים?'}),
  C('She is my sister. → ___ my sister.',shuf(["She's","Shes'","S'he"],6),"She's",'הגרש מחליף את האות i',{task:'איך מקצרים?'})]},
-{id:'translate',icon:'🍓',he:'תרגום משפטים',en:'Translate',q:[
+{id:'translate',icon:'🌐',he:'תרגום משפטים',en:'Translate',q:[
  TR('You are at school.',['את בבית הספר','הוא בבית הספר','אני בבית הספר'],'את בבית הספר'),
  TR('She is my sister.',['היא אחותי','הוא אחי','אני אחותה'],'היא אחותי'),
  TR('I am a pupil.',['אני תלמידה','היא תלמידה','אנחנו תלמידים'],'אני תלמידה'),
@@ -153,13 +184,13 @@ const ST=[
  P('👶','young',['old','young','first']),
  P('🥇','first',['first','ninety','chess']),
  SP('chess','שחמט','♟️'),SP('learn','ללמוד','📚'),SP('young','צעיר','👶'),SP('people','אנשים','👨‍👩‍👧‍👦'),SP('together','ביחד','🤝'),SP('important','חשוב','❗')]},
-{id:'circle',icon:'🧁',he:'מקיפים את המילה הנכונה',en:'Circle the word',q:[
+{id:'circle',icon:'⭕',he:'מקיפים את המילה הנכונה',en:'Circle the word',q:[
  C('School is ___.',['important','old'],'important','חשבי: מה חשוב לנו בבית הספר?',{task:'בחרי את המילה המתאימה'}),
  C('Sunday is the ___ day of the week.',['first','young'],'first','יום ראשון הוא היום הראשון בשבוע',{task:'בחרי את המילה המתאימה'}),
  C('Nick ___ English at school.',['wins','learns'],'learns','בבית ספר לומדים',{task:'בחרי את המילה המתאימה'}),
  C('My grandfather is ninety. He is ___.',['old','young'],'old','תשעים זה הרבה שנים',{task:'בחרי את המילה המתאימה'}),
  C('I give my friend a ___ present.',['special','first'],'special','מתנה לחברה היא משהו מיוחד',{task:'בחרי את המילה המתאימה'})]},
-{id:'sent',icon:'🦋',he:'משלימים משפטים',en:'Complete the sentences',q:[
+{id:'sent',icon:'🧩',he:'משלימים משפטים',en:'Complete the sentences',q:[
  B('Jason is good at basketball. He likes to ___ games.','win',BANK,1),
  B('My grandmother is ___ years old.','ninety',BANK,2),
  B('___ is a fun game.','chess',BANK,3),
@@ -167,7 +198,7 @@ const ST=[
  B('Stan is a baby. He is ___.','young',BANK,5),
  B('Lisa likes swimming, dancing and judo. She has ___ hobbies.','a lot of',BANK,6),
  B('There are ten ___ at the park.','people',BANK,7)]},
-{id:'neg',icon:'💎',he:'שלילה: aren\'t, isn\'t, I\'m not',en:'Negative',q:[
+{id:'neg',icon:'🚫',he:'שלילה: aren\'t, isn\'t, I\'m not',en:'Negative',q:[
  C('are not = ___',shuf(["aren't","isn't","amn't"],1),"aren't",'צריך גרש במקום האות o'),
  C('is not = ___',shuf(["isn't","aren't","isnt"],2),"isn't",'צריך גרש במקום האות o'),
  C('I am not = ___',shuf(["I'm not","I aren't","I isn't"],3),"I'm not",'עם I נשארים עם am ומקצרים'),
@@ -176,7 +207,7 @@ const ST=[
  C("It ___ my bag. (not)",["isn't","aren't"],"isn't",'it הולך עם is'),
  C("You ___ a teacher. (not)",["isn't","aren't"],"aren't",'you הולך עם are'),
  C("We ___ at the park. (not)",["isn't","aren't"],"aren't",'we הולך עם are')].map(q=>({...q,task:q.task||'בחרי את התשובה הנכונה'}))},
-{id:'have',icon:'🌈',he:'יש לי: have / has',en:'Have / Has',q:[
+{id:'have',icon:'🤲',he:'יש לי: have / has',en:'Have / Has',q:[
  C('I ___ a big bag.',['have','has'],'have','I you we they ← have',{task:'have או has?'}),
  C('She ___ a pretty dress.',['have','has'],'has','he she it ← has',{task:'have או has?'}),
  C('The monkey ___ a long tail.',['have','has'],'has','קוף אחד הוא it, אז has',{task:'have או has?'}),
@@ -186,9 +217,9 @@ const ST=[
  C('They ___ a pet dog.',['have','has'],'have','עם they לוקחים have',{task:'have או has?'}),
  C('The books ___ funny pictures.',['have','has'],'have','ספרים הם יותר מאחד, כמו they',{task:'have או has?'}),
  C('It ___ two ears.',['have','has'],'has','עם it לוקחים has',{task:'have או has?'})]},
-{id:'mix',icon:'🦄',he:'ערבוביה: is / are / has / have',en:'Mix it up',q:[
+{id:'mix',icon:'🔀',he:'ערבוביה: is / are / has / have',en:'Mix it up',q:[
  ...[['The girl ___ pretty.','is'],['The teacher ___ in the classroom.','is'],['My car ___ white.','is'],['Mr. and Mrs. Levy ___ at home.','are'],['Adi ___ a new bag.','has'],['The pupils ___ many books.','have'],['My friends ___ happy.','are'],['She ___ ten years old.','is'],['We ___ at the park.','are'],['He ___ a red pencil.','has']].map(([t,a])=>C(t,['is','are','has','have'],a,'אם מתארים איפה או איך – לוקחים am/is/are. אם יש למישהו משהו – לוקחים have/has.',{task:'בחרי את המילה הנכונה'}))]},
-{id:'read',icon:'💌',he:'קוראים ומשלימים',en:'Read and write',q:[
+{id:'read',icon:'📖',he:'קוראים ומשלימים',en:'Read and write',q:[
  Z('הקישי על חור בטקסט ואז על מילה כדי להשלים את המכתב',
    ['Dear Zachary,\nThank you for playing ',{a:'chess'},' with me. We play ',{a:'together'},' every Tuesday. You are a ',{a:'special'},' friend, and friends are ',{a:'important'},'! Sometimes I ',{a:'win'},' and sometimes you win. I ',{a:'learn'},' new things from you, and I have ',{a:'a lot of'},' fun with you.\nYour friend,\nHerman'],
    ['chess','learn','win','important','special','together','a lot of'],true),
@@ -209,7 +240,7 @@ const total=()=>ST.reduce((a,_,i)=>a+stOf(i),0);
 const maxOf=s=>ST[s].q.length*3;
 const doneCnt=s=>ST[s].q.filter((_,i)=>sv(s,i)).length;
 
-function confetti(){const e=['🌸','⭐','💖','✨','🦄','🎀','🌈'];for(let i=0;i<34;i++){const c=h('div',{class:'conf'},pick(e));c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.append(c);setTimeout(()=>c.remove(),5200)}}
+function confetti(){const e=['⭐','✨','🎉','💫'];for(let i=0;i<34;i++){const c=h('div',{class:'conf'},pick(e));c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.append(c);setTimeout(()=>c.remove(),5200)}}
 
 /* ---------- views ---------- */
 function home(){
@@ -217,7 +248,7 @@ function home(){
   const t=total(),mx=ST.reduce((a,_,i)=>a+maxOf(i),0);
   app.append(
     h('div',{class:'top'},h('div',{class:'pill'},'⭐ '+t+' כוכבים'),h('div',{class:'pill'},'🏅 '+ST.filter((_,i)=>doneCnt(i)===ST[i].q.length).length+' מתוך '+ST.length+' תחנות')),
-    h('div',{class:'hero'},h('div',{class:'mascot'},'🦄'),h('div',{class:'logo'},"Adi's",h('small','English Sparkle World ✨')),
+    h('div',{class:'hero'},h('div',{class:'logo'},"Adi's"),h('div',{class:'sub'},'English Sparkle World'),
       h('div',{class:'bubble'},'היי Adi! בואי נתרגל אנגלית ונאסוף כוכבים. אפשר לעבור בין התחנות ובין השאלות איך שבא לך.')),
     h('div',{class:'grid'},ST.map((s,i)=>{const d=doneCnt(i),n=s.q.length;return h('button',{class:'st',onclick:()=>openSt(i,firstOpen(i))},
       h('div',{class:'ic'},d===n?'🏅':s.icon),h('h3',{},s.he),h('div',{class:'en'},s.en),
@@ -231,7 +262,7 @@ function openSt(s,q){V={view:'st',s,q};renderQ();window.scrollTo(0,0)}
 
 function renderQ(){
   const s=ST[V.s],q=s.q[V.q];app.innerHTML='';
-  const dots=h('div',{class:'dots'},s.q.map((_,i)=>h('button',{class:'dot'+(sv(V.s,i)?' done':'')+(i===V.q?' cur':''),onclick:()=>openSt(V.s,i)},i+1)));
+  const dots=h('div',{class:'segs'},s.q.map((_,i)=>h('button',{class:'seg'+(sv(V.s,i)?' done':'')+(i===V.q?' cur':''),'aria-label':'שאלה '+(i+1),onclick:()=>openSt(V.s,i)})));
   const card=h('div',{class:'card'});
   const msg=h('div',{class:'msg'}),hint=h('div',{class:'hint'});
   const ctx={msg,hint,card,done:!!sv(V.s,V.q),finish:st=>finish(st)};
@@ -240,8 +271,9 @@ function renderQ(){
   prevBtn.disabled=V.q===0;
   ctx.nextBtn=nextBtn;
   app.append(
-    h('div',{class:'top'},h('button',{class:'btn alt',onclick:home},'🏠 למפה'),h('div',{class:'pill'},s.icon+' '+s.en),h('div',{class:'pill'},'⭐ '+total())),
-    dots,card,h('div',{class:'nav'},prevBtn,nextBtn));
+    dots,
+    h('div',{class:'top'},h('button',{class:'btn alt','aria-label':'חזרה למפה',onclick:home},'✕'),h('div',{class:'pill'},s.icon+' '+s.en),h('div',{class:'pill'},'⭐ '+total())),
+    card,h('div',{class:'nav qnav'},prevBtn,nextBtn));
   if(q.task||q.k==='c')card.append(h('div',{class:'task'},q.task||'בחרי את התשובה הנכונה'));
   ({c:rChoice,m:rMatch,s:rSpell,z:rCloze})[q.k](q,card,ctx);
   card.append(msg,hint);
@@ -249,9 +281,9 @@ function renderQ(){
 }
 function finish(st){
   const was=sv(V.s,V.q);if(!was||st>was)setSv(V.s,V.q,st);
-  const dot=document.querySelectorAll('.dot')[V.q];if(dot)dot.classList.add('done');
+  const dot=document.querySelectorAll('.seg')[V.q];if(dot)dot.classList.add('done');
   document.querySelectorAll('.top .pill')[1].textContent='⭐ '+total();
-  const n=document.querySelector('.nav .btn:last-child');n.style.animation='bounce 1s infinite';
+  const n=document.querySelector('.nav .btn:last-child');n.style.animation='pulse 1.4s ease-in-out infinite';
 }
 function next(){
   const s=ST[V.s];
@@ -271,7 +303,7 @@ function end(){
     h('div',{class:'nav',style:'justify-content:center;flex-wrap:wrap'},
       all?null:h('button',{class:'btn alt',onclick:()=>openSt(V.s,firstOpen(V.s))},'חזרה לשאלות שנשארו'),
       h('button',{class:'btn alt',onclick:()=>openSt(V.s,0)},'עוד פעם מההתחלה'),
-      V.s<ST.length-1?h('button',{class:'btn',onclick:()=>openSt(V.s+1,firstOpen(V.s+1))},'לתחנה הבאה ←'):h('button',{class:'btn',onclick:home},'למפה 🦄'))));
+      V.s<ST.length-1?h('button',{class:'btn',onclick:()=>openSt(V.s+1,firstOpen(V.s+1))},'לתחנה הבאה ←'):h('button',{class:'btn',onclick:home},'למפה'))));
 }
 
 /* ---------- question types ---------- */
@@ -296,8 +328,8 @@ function rChoice(q,card,ctx){
         tries++;b.classList.add('no');b.disabled=true;
         if(tries>=2){locked=true;[...box.children].forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});
           const g=top.querySelector('.gap');if(g){g.textContent=q.a;g.classList.add('on')}
-          ctx.msg.className='msg try';ctx.msg.textContent='זה בסדר, ככה לומדים! התשובה הנכונה מסומנת בירוק 💚';ctx.hint.textContent='';ctx.finish(1)}
-        else{ctx.msg.className='msg try';ctx.msg.textContent='כמעט! נסי שוב, את בדרך הנכונה 💕';ctx.hint.textContent='💡 '+(q.hint||'')}
+          ctx.msg.className='msg try';ctx.msg.textContent='זה בסדר, ככה לומדים! התשובה הנכונה מסומנת בירוק';ctx.hint.textContent='';ctx.finish(1)}
+        else{ctx.msg.className='msg try';ctx.msg.textContent='כמעט! נסי שוב, את בדרך הנכונה';ctx.hint.textContent='💡 '+(q.hint||'')}
       }};
     box.append(b)});
   card.append(box);
@@ -311,7 +343,7 @@ function rMatch(q,card,ctx){
   const tryM=()=>{if(selL==null||selR==null)return;
     if(selL===selR){matched.add(selL);speak(q.pairs[selL][0]);ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD);ctx.hint.textContent='';selL=selR=null;paint();
       if(matched.size===n){const stars=mist<=1?3:mist<=3?2:1;ctx.msg.textContent='כל הזוגות נמצאו! '+'⭐'.repeat(stars);ctx.finish(stars)}}
-    else{mist++;const a=bl[selL],b=br[selR];a.classList.add('no');b.classList.add('no');ctx.msg.className='msg try';ctx.msg.textContent='לא בדיוק, נסי זוג אחר 💕';
+    else{mist++;const a=bl[selL],b=br[selR];a.classList.add('no');b.classList.add('no');ctx.msg.className='msg try';ctx.msg.textContent='לא בדיוק, נסי זוג אחר';
       setTimeout(()=>{selL=selR=null;paint()},450)}};
   L.forEach(x=>{const b=h('button',{class:'opt',dir:'ltr',onclick:()=>{if(matched.has(x.i))return;selL=x.i;paint();tryM()}},x.t);bl[x.i]=b;cl.append(b)});
   R.forEach(x=>{const b=h('button',{class:'opt',dir:'rtl',onclick:()=>{if(matched.has(x.i))return;selR=x.i;paint();tryM()}},x.t);br[x.i]=b;cr.append(b)});
@@ -329,8 +361,8 @@ function rSpell(q,card,ctx){
   const check=()=>{const w=cur.map(x=>x.c).join('');
     if(w===q.w){locked=true;built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD)+' '+'⭐'.repeat(3-tries);ctx.hint.textContent='';speak(q.w);ctx.finish(3-tries)}
     else{tries++;ctx.msg.className='msg try';
-      if(tries>=2){locked=true;cur=q.w.split('').map((c,i)=>({c,i}));slots();built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));ctx.msg.textContent='זה בסדר, ככה לומדים! הנה המילה הנכונה 💚';ctx.finish(1)}
-      else{ctx.msg.textContent='כמעט! ננסה שוב מההתחלה 💕';ctx.hint.textContent='💡 האות הראשונה היא '+q.w[0].toUpperCase();setTimeout(()=>{cur=[];used.clear();bs.forEach(b=>b.classList.remove('used'));slots()},700)}}};
+      if(tries>=2){locked=true;cur=q.w.split('').map((c,i)=>({c,i}));slots();built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));ctx.msg.textContent='זה בסדר, ככה לומדים! הנה המילה הנכונה';ctx.finish(1)}
+      else{ctx.msg.textContent='כמעט! ננסה שוב מההתחלה';ctx.hint.textContent='💡 האות הראשונה היא '+q.w[0].toUpperCase();setTimeout(()=>{cur=[];used.clear();bs.forEach(b=>b.classList.remove('used'));slots()},700)}}};
   if(ctx.done){cur=q.w.split('').map(c=>({c}));}
   slots();bs.forEach(b=>chips.append(b));chips.append(undo);card.append(built,chips);
   if(ctx.done)built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));
@@ -347,12 +379,12 @@ function rCloze(q,card,ctx){
       let i=ok[act]?vals.findIndex((v,k)=>!ok[k]&&!v):act;if(i<0)i=vals.findIndex((v,k)=>!ok[k]);if(i<0)return;vals[i]=w;speak(w);
       const nx=vals.findIndex((v,k)=>!ok[k]&&!v);act=nx<0?i:nx;draw();drawChips()}},w))})};
   const chk=h('button',{class:'btn',style:'display:block;margin:14px auto 0',onclick:()=>{
-    if(locked)return;if(vals.some((v,i)=>!ok[i]&&!v)){ctx.msg.className='msg try';ctx.msg.textContent='עוד יש חורים ריקים, נשלים אותם קודם 💕';return}
+    if(locked)return;if(vals.some((v,i)=>!ok[i]&&!v)){ctx.msg.className='msg try';ctx.msg.textContent='עוד יש חורים ריקים, נשלים אותם קודם';return}
     tries++;let bad=0;blanks.forEach((b,i)=>{if(vals[i]===b.a)ok[i]=true;else bad++});
     if(!bad){locked=true;draw();const st=Math.max(1,4-tries);ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD)+' '+'⭐'.repeat(st);ctx.hint.textContent='';ctx.finish(st);return}
-    if(tries>=3){locked=true;blanks.forEach((b,i)=>{vals[i]=b.a;ok[i]=true});draw();drawChips();ctx.msg.className='msg try';ctx.msg.textContent='זה בסדר, ככה לומדים! הנה הנוסח הנכון 💚';ctx.finish(1);return}
+    if(tries>=3){locked=true;blanks.forEach((b,i)=>{vals[i]=b.a;ok[i]=true});draw();drawChips();ctx.msg.className='msg try';ctx.msg.textContent='זה בסדר, ככה לומדים! הנה הנוסח הנכון';ctx.finish(1);return}
     blanks.forEach((b,i)=>{if(!ok[i])vals[i]=null});act=vals.findIndex((v,k)=>!ok[k]);draw();drawChips();
-    ctx.msg.className='msg try';ctx.msg.textContent='יפה, '+(blanks.length-bad)+' נכונות! נסי שוב את השאר 💕';ctx.hint.textContent='💡 קראי את כל המשפט ובדקי אם הוא הגיוני'}},'בדיקה ✔');
+    ctx.msg.className='msg try';ctx.msg.textContent='יפה, '+(blanks.length-bad)+' נכונות! נסי שוב את השאר';ctx.hint.textContent='💡 קראי את כל המשפט ובדקי אם הוא הגיוני'}},'בדיקה ✔');
   draw();drawChips();card.append(story,chips,chk);
   if(ctx.done)chk.style.display='none';
 }
