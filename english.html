@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adi's English Sparkle World</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff5fa2;--pink2:#ffd6e8;--lav:#9d7bff;--lav2:#ece6ff;--mint:#53d6b0;--mint2:#d9f8ee;--ink:#4a2c6b;--gold:#ffb703;--card:#ffffffee}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(160deg,#fff0f7,#f0e9ff 55%,#e6fbf5);-webkit-tap-highlight-color:transparent}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg span{position:absolute;opacity:.16;font-size:42px;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+#app{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pill{background:var(--card);border-radius:999px;padding:7px 14px;font-weight:700;box-shadow:0 3px 10px #b39cff44}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;background:linear-gradient(135deg,var(--pink),#ff8fc0);color:#fff;box-shadow:0 4px 0 #d63d84;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d63d84}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 #cdbfff;border:2px solid var(--lav2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.hero{text-align:center;padding:10px 0 4px}
+.logo{font-family:Pacifico,cursive;font-size:60px;line-height:1;background:linear-gradient(90deg,var(--pink),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #fff)}
+.logo small{display:block;font-size:24px;margin-top:4px}
+.mascot{font-size:64px;animation:bounce 2.4s ease-in-out infinite;display:inline-block}
+@keyframes bounce{50%{transform:translateY(-10px) rotate(-4deg)}}
+.bubble{display:inline-block;background:#fff;border-radius:20px;padding:10px 18px;margin-top:6px;box-shadow:0 4px 14px #b39cff44;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.st{background:var(--card);border-radius:24px;padding:16px;cursor:pointer;border:3px solid transparent;box-shadow:0 6px 16px #b39cff33;text-align:right;font:inherit;color:inherit;transition:transform .15s}
+.st:hover{transform:translateY(-4px) rotate(-.6deg);border-color:var(--pink2)}
+.st .ic{font-size:40px}
+.st h3{margin:6px 0 0;font-size:18px}
+.st .en{color:var(--lav);font-weight:700;direction:ltr;text-align:right;font-size:14px}
+.bar{height:10px;border-radius:9px;background:var(--lav2);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:9px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;font-weight:500}
+.card{background:var(--card);border-radius:28px;padding:22px 18px;box-shadow:0 8px 24px #b39cff40;min-height:330px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--lav2);background:#fff;font:700 12px Rubik;color:var(--ink);cursor:pointer;padding:0}
+.dot.done{background:var(--mint);border-color:var(--mint);color:#fff}
+.dot.cur{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink2)}
+.stem{direction:ltr;text-align:left;font-size:26px;font-weight:500;line-height:1.5;margin:6px 0 18px;unicode-bidi:plaintext}
+.gap{display:inline-block;min-width:80px;border-bottom:4px dashed var(--pink);text-align:center;color:var(--mint);font-weight:700;margin:0 4px}
+.gap.on{border-bottom-style:solid;border-color:var(--mint)}
+.task{font-size:14px;color:var(--lav);font-weight:700;margin-bottom:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{font:inherit;font-size:20px;font-weight:700;padding:14px 10px;border-radius:20px;border:3px solid var(--lav2);background:#fff;color:var(--ink);cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--lav)}
+.opt.ok{background:var(--mint2);border-color:var(--mint)}
+.opt.no{background:#fff3f3;border-color:#ffc2c2;opacity:.55;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{font-size:84px;text-align:center;margin:0 0 10px}
+.msg{min-height:34px;margin-top:16px;font-weight:700;font-size:18px;text-align:center}
+.msg.good{color:#16a37f}.msg.try{color:#c2538e}
+.hint{font-size:15px;font-weight:500;text-align:center;color:#7a5a9c;min-height:20px}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols .opt{font-size:18px;padding:12px 6px}
+.opt.sel{border-color:var(--pink);background:var(--pink2)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;direction:ltr}
+.chip{font:inherit;font-size:22px;font-weight:700;min-width:48px;padding:10px 14px;border-radius:16px;border:3px solid var(--lav2);background:#fff;color:var(--ink);cursor:pointer}
+.chip.used{opacity:.3}
+.built{direction:ltr;display:flex;gap:8px;justify-content:center;margin:12px 0;min-height:62px;flex-wrap:wrap}
+.slot{width:46px;height:56px;border-bottom:4px dashed var(--pink);font-size:30px;font-weight:700;text-align:center;color:var(--ink)}
+.slot.f{border-bottom:4px solid var(--lav)}
+.slot.ok{color:#16a37f;border-color:var(--mint)}
+.story{direction:ltr;text-align:left;font-size:22px;line-height:2.3;background:#fff8fc;border-radius:20px;padding:14px 16px;border:2px dashed var(--pink2)}
+.blank{font:inherit;font-weight:700;min-width:96px;border:0;border-bottom:4px dashed var(--pink);background:#fff;border-radius:8px 8px 0 0;color:var(--ink);cursor:pointer;margin:0 3px;padding:2px 8px}
+.blank.act{background:var(--pink2)}
+.blank.ok{border-bottom:4px solid var(--mint);color:#16a37f;background:var(--mint2)}
+.blank.bad{animation:shake .35s;color:#c2538e}
+.speak{border:0;background:var(--lav2);border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
+.clue{text-align:center;font-size:22px;font-weight:700;margin-bottom:8px}
+.fin{text-align:center;padding:20px 8px}
+.fin .sticker{font-size:96px;animation:bounce 2s infinite}
+.stars{font-size:34px;letter-spacing:4px}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.reset{background:none;border:0;color:#a994c9;font:inherit;font-size:12px;cursor:pointer;margin-top:26px;display:block;margin-inline:auto}
+@media(max-width:520px){.logo{font-size:46px}.stem{font-size:22px}.story{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="bg">
+<span style="top:6%;right:8%">🦄</span><span style="top:22%;left:6%;animation-delay:1s">🌸</span><span style="top:48%;right:4%;animation-delay:2s">⭐</span><span style="top:70%;left:9%;animation-delay:3s">🎀</span><span style="top:86%;right:14%;animation-delay:1.5s">💖</span><span style="top:38%;left:42%;animation-delay:2.5s">✨</span>
+</div>
+<div id="app"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const h=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const k of kids.flat()){if(k==null)continue;e.append(k.nodeType?k:document.createTextNode(k))}return e};
+const isHe=s=>/[֐-׿]/.test(s);
+function rng(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function shuf(a,seed){const r=rng(seed),b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const GOOD=['כל הכבוד!','מעולה!','יפה מאוד!','את כוכבת!','בדיוק נכון!','וואו, נהדר!'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('adi-eng-v1')||'{}')}catch(e){}
+const persist=()=>{try{localStorage.setItem('adi-eng-v1',JSON.stringify(SAVE))}catch(e){}};
+
+/* ---------- content ---------- */
+const C=(t,o,a,hint,x={})=>({k:'c',t,o,a,hint,...x});
+const P=(em,a,o,t)=>({k:'c',t:t||'What is this?',big:em,o,a,sh:1,hint:'הסתכלי טוב על התמונה ונסי להיזכר במילה'});
+const TR=(t,o,a)=>({k:'c',t,o,a,sh:1,tr:1,hint:'חשבי מה המשפט אומר ולמי הוא מתייחס',task:'איך אומרים את זה בעברית?'});
+const M=(pairs,task)=>({k:'m',pairs,task});
+const SP=(w,he,em)=>({k:'s',w,he,em});
+const Z=(task,parts,bank,uniq)=>({k:'z',task,parts,bank,uniq});
+const B=(t,a,bank,n)=>{const i=bank.indexOf(a);const o=[a,bank[(i+1)%bank.length],bank[(i+3)%bank.length],bank[(i+5)%bank.length]];return C(t,shuf(o,n),a,'חפשי במשפט רמז: האם זה מתאים למשמעות שלו?',{task:'בחרי את המילה שמתאימה למשפט'})};
+const TB=['am','is','are'];
+const BANK=['ninety','young','chess','together','a lot of','win','people'];
+
+const ST=[
+{id:'tobe',icon:'🌸',he:'אני, אתה, הם: am / is / are',en:'To be',q:[
+ C('I ___ a pupil.',TB,'am','עם המילה I תמיד משתמשים במילה am'),
+ C('The pupils ___ at school now.',TB,'are','התלמידים הם יותר מאחד, אז לוקחים are'),
+ C("Julie's mother ___ at the supermarket.",TB,'is','אמא אחת היא she, אז לוקחים is'),
+ C('It ___ hot today.',TB,'is','עם it לוקחים is'),
+ C("Tim's mother and father ___ at work.",TB,'are','אמא ואבא הם שניים, כמו they'),
+ C('My friend ___ at school today.',TB,'is','חברה אחת היא she, אז is'),
+ C('Mike and Beth ___ the same age.',TB,'are','מייק ובת׳ הם שניים, כמו they'),
+ C('We ___ in the English lesson.',TB,'are','עם we לוקחים are'),
+ C('Today ___ Monday.',TB,'is','היום הוא it, אז is'),
+ C('You ___ a teacher.',TB,'are','עם you לוקחים are'),
+ C('___ is my sister.',['He','She','They'],'She','אחות היא בת, אז she',{task:'בחרי את המילה החסרה'}),
+ C('___ are at the park.',['I','He','We'],'We','are הולך עם we',{task:'בחרי את המילה החסרה'})]},
+{id:'short',icon:'🎀',he:'צורות מקוצרות: I\'m, He\'s, We\'re',en:'Short forms',q:[
+ M([['I am',"I'm"],['He is',"He's"],['She is',"She's"],['It is',"It's"]],'חברי כל צורה מלאה לצורה המקוצרת שלה'),
+ M([['We are',"We're"],['You are',"You're"],['They are',"They're"]],'חברי כל צורה מלאה לצורה המקוצרת שלה'),
+ C('He is my friend. → ___ my friend.',shuf(["He's","Hes'","H'es"],1),"He's",'הגרש (׳) מחליף את האות i במילה is',{task:'איך מקצרים?'}),
+ C('I am happy. → ___ happy.',shuf(["I'm","Im'","I'am"],2),"I'm",'הגרש מחליף את האות a',{task:'איך מקצרים?'}),
+ C('They are 10 years old. → ___ 10 years old.',shuf(["They're","Theyr'e","They'are"],3),"They're",'הגרש מחליף את האות a',{task:'איך מקצרים?'}),
+ C('It is my bag. → ___ my bag.',shuf(["It's","Its'","I'ts"],4),"It's",'הגרש מחליף את האות i',{task:'איך מקצרים?'}),
+ C('We are at the park. → ___ at the park.',shuf(["We're","Wer'e","We'are"],5),"We're",'הגרש מחליף את האות a',{task:'איך מקצרים?'}),
+ C('She is my sister. → ___ my sister.',shuf(["She's","Shes'","S'he"],6),"She's",'הגרש מחליף את האות i',{task:'איך מקצרים?'})]},
+{id:'translate',icon:'🍓',he:'תרגום משפטים',en:'Translate',q:[
+ TR('You are at school.',['את בבית הספר','הוא בבית הספר','אני בבית הספר'],'את בבית הספר'),
+ TR('She is my sister.',['היא אחותי','הוא אחי','אני אחותה'],'היא אחותי'),
+ TR('I am a pupil.',['אני תלמידה','היא תלמידה','אנחנו תלמידים'],'אני תלמידה'),
+ TR('They are 10 years old.',['הם בני עשר','אני בת עשר','הוא בן עשר'],'הם בני עשר'),
+ TR('He is my friend.',['הוא החבר שלי','היא החברה שלי','הם החברים שלי'],'הוא החבר שלי'),
+ TR('We are at the park.',['אנחנו בפארק','הם בפארק','אני בפארק'],'אנחנו בפארק'),
+ TR('It is my bag.',['זה התיק שלי','זו המורה שלי','אלה התיקים שלי'],'זה התיק שלי'),
+ TR('You are a teacher.',['את מורה','אני מורה','היא מורה'],'את מורה')]},
+{id:'words',icon:'♟️',he:'מילים חדשות: Chess',en:'New words',q:[
+ M([['first','ראשון'],['people','אנשים'],['chess','שחמט'],['win','לנצח'],['learn','ללמוד'],['ninety','תשעים']],'חברי כל מילה לתרגום שלה'),
+ M([['old','זקן'],['special','מיוחד'],['together','ביחד'],['young','צעיר'],['important','חשוב'],['a lot of','הרבה']],'חברי כל מילה לתרגום שלה'),
+ P('♟️','chess',['chess','people','ninety']),
+ P('🏆','win',['learn','win','first']),
+ P('👨‍👩‍👧‍👦','people',['people','young','together']),
+ P('9️⃣0️⃣','ninety',['first','ninety','important']),
+ P('📚','learn',['learn','win','old']),
+ P('🤝','together',['together','special','young']),
+ P('👶','young',['old','young','first']),
+ P('🥇','first',['first','ninety','chess']),
+ SP('chess','שחמט','♟️'),SP('learn','ללמוד','📚'),SP('young','צעיר','👶'),SP('people','אנשים','👨‍👩‍👧‍👦'),SP('together','ביחד','🤝'),SP('important','חשוב','❗')]},
+{id:'circle',icon:'🧁',he:'מקיפים את המילה הנכונה',en:'Circle the word',q:[
+ C('School is ___.',['important','old'],'important','חשבי: מה חשוב לנו בבית הספר?',{task:'בחרי את המילה המתאימה'}),
+ C('Sunday is the ___ day of the week.',['first','young'],'first','יום ראשון הוא היום הראשון בשבוע',{task:'בחרי את המילה המתאימה'}),
+ C('Nick ___ English at school.',['wins','learns'],'learns','בבית ספר לומדים',{task:'בחרי את המילה המתאימה'}),
+ C('My grandfather is ninety. He is ___.',['old','young'],'old','תשעים זה הרבה שנים',{task:'בחרי את המילה המתאימה'}),
+ C('I give my friend a ___ present.',['special','first'],'special','מתנה לחברה היא משהו מיוחד',{task:'בחרי את המילה המתאימה'})]},
+{id:'sent',icon:'🦋',he:'משלימים משפטים',en:'Complete the sentences',q:[
+ B('Jason is good at basketball. He likes to ___ games.','win',BANK,1),
+ B('My grandmother is ___ years old.','ninety',BANK,2),
+ B('___ is a fun game.','chess',BANK,3),
+ B('Nick and James like to play tennis ___.','together',BANK,4),
+ B('Stan is a baby. He is ___.','young',BANK,5),
+ B('Lisa likes swimming, dancing and judo. She has ___ hobbies.','a lot of',BANK,6),
+ B('There are ten ___ at the park.','people',BANK,7)]},
+{id:'neg',icon:'💎',he:'שלילה: aren\'t, isn\'t, I\'m not',en:'Negative',q:[
+ C('are not = ___',shuf(["aren't","isn't","amn't"],1),"aren't",'צריך גרש במקום האות o'),
+ C('is not = ___',shuf(["isn't","aren't","isnt"],2),"isn't",'צריך גרש במקום האות o'),
+ C('I am not = ___',shuf(["I'm not","I aren't","I isn't"],3),"I'm not",'עם I נשארים עם am ומקצרים'),
+ C("She ___ at school today. (not)",["is not","are not"],'is not','she הולך עם is'),
+ C("They ___ 10 years old. (not)",["is not","are not"],'are not','they הולך עם are'),
+ C("It ___ my bag. (not)",["isn't","aren't"],"isn't",'it הולך עם is'),
+ C("You ___ a teacher. (not)",["isn't","aren't"],"aren't",'you הולך עם are'),
+ C("We ___ at the park. (not)",["isn't","aren't"],"aren't",'we הולך עם are')].map(q=>({...q,task:q.task||'בחרי את התשובה הנכונה'}))},
+{id:'have',icon:'🌈',he:'יש לי: have / has',en:'Have / Has',q:[
+ C('I ___ a big bag.',['have','has'],'have','I you we they ← have',{task:'have או has?'}),
+ C('She ___ a pretty dress.',['have','has'],'has','he she it ← has',{task:'have או has?'}),
+ C('The monkey ___ a long tail.',['have','has'],'has','קוף אחד הוא it, אז has',{task:'have או has?'}),
+ C('The chair ___ four legs.',['have','has'],'has','כיסא אחד הוא it, אז has',{task:'have או has?'}),
+ C('We ___ a big family.',['have','has'],'have','עם we לוקחים have',{task:'have או has?'}),
+ C('You ___ many friends.',['have','has'],'have','עם you לוקחים have',{task:'have או has?'}),
+ C('They ___ a pet dog.',['have','has'],'have','עם they לוקחים have',{task:'have או has?'}),
+ C('The books ___ funny pictures.',['have','has'],'have','ספרים הם יותר מאחד, כמו they',{task:'have או has?'}),
+ C('It ___ two ears.',['have','has'],'has','עם it לוקחים has',{task:'have או has?'})]},
+{id:'mix',icon:'🦄',he:'ערבוביה: is / are / has / have',en:'Mix it up',q:[
+ ...[['The girl ___ pretty.','is'],['The teacher ___ in the classroom.','is'],['My car ___ white.','is'],['Mr. and Mrs. Levy ___ at home.','are'],['Adi ___ a new bag.','has'],['The pupils ___ many books.','have'],['My friends ___ happy.','are'],['She ___ ten years old.','is'],['We ___ at the park.','are'],['He ___ a red pencil.','has']].map(([t,a])=>C(t,['is','are','has','have'],a,'אם מתארים איפה או איך – לוקחים am/is/are. אם יש למישהו משהו – לוקחים have/has.',{task:'בחרי את המילה הנכונה'}))]},
+{id:'read',icon:'💌',he:'קוראים ומשלימים',en:'Read and write',q:[
+ Z('הקישי על חור בטקסט ואז על מילה כדי להשלים את המכתב',
+   ['Dear Zachary,\nThank you for playing ',{a:'chess'},' with me. We play ',{a:'together'},' every Tuesday. You are a ',{a:'special'},' friend, and friends are ',{a:'important'},'! Sometimes I ',{a:'win'},' and sometimes you win. I ',{a:'learn'},' new things from you, and I have ',{a:'a lot of'},' fun with you.\nYour friend,\nHerman'],
+   ['chess','learn','win','important','special','together','a lot of'],true),
+ Z('הקישי על חור בטקסט ואז על מילה: am, is או are',
+   ['Hi!\nMy name ',{a:'is'},' Greg. I ',{a:'am'},' eleven years old. I ',{a:'am'},' in grade six. My school ',{a:'is'},' new and it ',{a:'is'},' very big. My friends ',{a:'are'},' nice and we ',{a:'are'},' happy. Please write!\nGreg'],
+   ['am','is','are'],false)]}
+];
+// stable shuffle for picture/translate options
+ST.forEach((s,si)=>s.q.forEach((q,qi)=>{if(q.sh)q.o=shuf(q.o,si*50+qi+3)}));
+
+/* ---------- state ---------- */
+const app=document.getElementById('app');
+let V={view:'home',s:0,q:0};
+const sv=(s,q)=>(SAVE[ST[s].id]||{})[q];
+const setSv=(s,q,st)=>{(SAVE[ST[s].id]=SAVE[ST[s].id]||{})[q]=st;persist()};
+const stOf=s=>ST[s].q.reduce((a,_,i)=>a+(sv(s,i)||0),0);
+const total=()=>ST.reduce((a,_,i)=>a+stOf(i),0);
+const maxOf=s=>ST[s].q.length*3;
+const doneCnt=s=>ST[s].q.filter((_,i)=>sv(s,i)).length;
+
+function confetti(){const e=['🌸','⭐','💖','✨','🦄','🎀','🌈'];for(let i=0;i<34;i++){const c=h('div',{class:'conf'},pick(e));c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.append(c);setTimeout(()=>c.remove(),5200)}}
+
+/* ---------- views ---------- */
+function home(){
+  V.view='home';app.innerHTML='';
+  const t=total(),mx=ST.reduce((a,_,i)=>a+maxOf(i),0);
+  app.append(
+    h('div',{class:'top'},h('div',{class:'pill'},'⭐ '+t+' כוכבים'),h('div',{class:'pill'},'🏅 '+ST.filter((_,i)=>doneCnt(i)===ST[i].q.length).length+' מתוך '+ST.length+' תחנות')),
+    h('div',{class:'hero'},h('div',{class:'mascot'},'🦄'),h('div',{class:'logo'},"Adi's",h('small','English Sparkle World ✨')),
+      h('div',{class:'bubble'},'היי Adi! בואי נתרגל אנגלית ונאסוף כוכבים. אפשר לעבור בין התחנות ובין השאלות איך שבא לך.')),
+    h('div',{class:'grid'},ST.map((s,i)=>{const d=doneCnt(i),n=s.q.length;return h('button',{class:'st',onclick:()=>openSt(i,firstOpen(i))},
+      h('div',{class:'ic'},d===n?'🏅':s.icon),h('h3',{},s.he),h('div',{class:'en'},s.en),
+      h('div',{class:'bar'},h('i',{style:'width:'+(d/n*100)+'%'})),
+      h('div',{class:'meta'},h('span',{},d+' מתוך '+n+' שאלות'),h('span',{},'⭐ '+stOf(i)+'/'+maxOf(i))))})),
+    h('button',{class:'reset',onclick:e=>{if(!confirmReset){confirmReset=1;e.target.textContent='הקישי שוב כדי למחוק את כל ההתקדמות';setTimeout(()=>{confirmReset=0;e.target.textContent='איפוס התקדמות'},3000)}else{SAVE={};persist();confirmReset=0;home()}}},'איפוס התקדמות'));
+}
+let confirmReset=0;
+function firstOpen(s){const i=ST[s].q.findIndex((_,k)=>!sv(s,k));return i<0?0:i}
+function openSt(s,q){V={view:'st',s,q};renderQ();window.scrollTo(0,0)}
+
+function renderQ(){
+  const s=ST[V.s],q=s.q[V.q];app.innerHTML='';
+  const dots=h('div',{class:'dots'},s.q.map((_,i)=>h('button',{class:'dot'+(sv(V.s,i)?' done':'')+(i===V.q?' cur':''),onclick:()=>openSt(V.s,i)},i+1)));
+  const card=h('div',{class:'card'});
+  const msg=h('div',{class:'msg'}),hint=h('div',{class:'hint'});
+  const ctx={msg,hint,card,done:!!sv(V.s,V.q),finish:st=>finish(st)};
+  const nextBtn=h('button',{class:'btn',onclick:next},V.q===s.q.length-1?'לסיום 🎉':'הבא ←');
+  const prevBtn=h('button',{class:'btn alt',onclick:()=>openSt(V.s,V.q-1)},'→ חזרה');
+  prevBtn.disabled=V.q===0;
+  ctx.nextBtn=nextBtn;
+  app.append(
+    h('div',{class:'top'},h('button',{class:'btn alt',onclick:home},'🏠 למפה'),h('div',{class:'pill'},s.icon+' '+s.en),h('div',{class:'pill'},'⭐ '+total())),
+    dots,card,h('div',{class:'nav'},prevBtn,nextBtn));
+  if(q.task||q.k==='c')card.append(h('div',{class:'task'},q.task||'בחרי את התשובה הנכונה'));
+  ({c:rChoice,m:rMatch,s:rSpell,z:rCloze})[q.k](q,card,ctx);
+  card.append(msg,hint);
+  if(ctx.done){msg.className='msg good';msg.textContent='פתרת את זה כבר, יופי! ('+'⭐'.repeat(sv(V.s,V.q))+')'}
+}
+function finish(st){
+  const was=sv(V.s,V.q);if(!was||st>was)setSv(V.s,V.q,st);
+  const dot=document.querySelectorAll('.dot')[V.q];if(dot)dot.classList.add('done');
+  document.querySelectorAll('.top .pill')[1].textContent='⭐ '+total();
+  const n=document.querySelector('.nav .btn:last-child');n.style.animation='bounce 1s infinite';
+}
+function next(){
+  const s=ST[V.s];
+  if(V.q<s.q.length-1)return openSt(V.s,V.q+1);
+  end();
+}
+function end(){
+  V.view='end';app.innerHTML='';const s=ST[V.s],d=doneCnt(V.s),n=s.q.length,st=stOf(V.s),mx=maxOf(V.s);
+  const all=d===n;if(all)confetti();
+  const ratio=st/mx,lvl=ratio>.85?3:ratio>.55?2:1;
+  app.append(h('div',{class:'top'},h('button',{class:'btn alt',onclick:home},'🏠 למפה'),h('div',{class:'pill'},'⭐ '+total())),
+   h('div',{class:'card fin'},
+    h('div',{class:'sticker'},all?s.icon:'🌟'),
+    h('h2',{},all?'סיימת את התחנה, כל הכבוד Adi!':'כמעט סיימת, עוד קצת!'),
+    h('div',{class:'stars'},'⭐'.repeat(lvl)+'☆'.repeat(3-lvl)),
+    h('p',{},'אספת '+st+' כוכבים מתוך '+mx+(all?'. קיבלת מדבקה חדשה לאוסף!':'. אפשר לחזור לשאלות שדילגת עליהן.')),
+    h('div',{class:'nav',style:'justify-content:center;flex-wrap:wrap'},
+      all?null:h('button',{class:'btn alt',onclick:()=>openSt(V.s,firstOpen(V.s))},'חזרה לשאלות שנשארו'),
+      h('button',{class:'btn alt',onclick:()=>openSt(V.s,0)},'עוד פעם מההתחלה'),
+      V.s<ST.length-1?h('button',{class:'btn',onclick:()=>openSt(V.s+1,firstOpen(V.s+1))},'לתחנה הבאה ←'):h('button',{class:'btn',onclick:home},'למפה 🦄'))));
+}
+
+/* ---------- question types ---------- */
+function stem(q,fill){
+  const d=h('div',{class:'stem'});const parts=q.t.split('___');
+  parts.forEach((p,i)=>{d.append(p);if(i<parts.length-1)d.append(h('span',{class:'gap'+(fill?' on':'')},fill||'     '))});
+  return d;
+}
+function rChoice(q,card,ctx){
+  if(q.big)card.append(h('div',{class:'big'},q.big));
+  let st=stem(q,ctx.done?q.a:null);
+  const top=h('div',{style:'display:flex;gap:10px;align-items:flex-start;direction:ltr'},st,q.tr||q.big?null:h('button',{class:'speak',title:'להקשיב',onclick:()=>speak(q.t.replace('___',q.a))},'🔊'));
+  st.style.flex='1';card.append(top);
+  const box=h('div',{class:'opts'});let tries=0,locked=ctx.done;
+  q.o.forEach(o=>{
+    const b=h('button',{class:'opt'+(ctx.done&&o===q.a?' ok':''),dir:isHe(o)?'rtl':'ltr'},o);
+    b.onclick=()=>{
+      if(locked)return;
+      if(o===q.a){locked=true;b.classList.add('ok');const g=top.querySelector('.gap');if(g){g.textContent=q.a;g.classList.add('on')}
+        ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD)+' '+'⭐'.repeat(3-tries);ctx.hint.textContent='';ctx.finish(3-tries);if(!q.big&&!q.tr)speak(q.t.replace('___',q.a));
+      }else{
+        tries++;b.classList.add('no');b.disabled=true;
+        if(tries>=2){locked=true;[...box.children].forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});
+          const g=top.querySelector('.gap');if(g){g.textContent=q.a;g.classList.add('on')}
+          ctx.msg.className='msg try';ctx.msg.textContent='זה בסדר, ככה לומדים! התשובה הנכונה מסומנת בירוק 💚';ctx.hint.textContent='';ctx.finish(1)}
+        else{ctx.msg.className='msg try';ctx.msg.textContent='כמעט! נסי שוב, את בדרך הנכונה 💕';ctx.hint.textContent='💡 '+(q.hint||'')}
+      }};
+    box.append(b)});
+  card.append(box);
+}
+function rMatch(q,card,ctx){
+  const n=q.pairs.length,L=q.pairs.map((p,i)=>({i,t:p[0]})),R=shuf(q.pairs.map((p,i)=>({i,t:p[1]})),n*7+V.q+V.s);
+  let selL=null,selR=null,mist=0,matched=new Set(ctx.done?q.pairs.map((_,i)=>i):[]);
+  const cols=h('div',{class:'cols'}),cl=h('div',{class:'opts',style:'grid-template-columns:1fr'}),cr=h('div',{class:'opts',style:'grid-template-columns:1fr'});
+  const bl={},br={};
+  const paint=()=>{[...L].forEach(x=>{bl[x.i].className='opt'+(matched.has(x.i)?' ok':selL===x.i?' sel':'')});R.forEach(x=>{br[x.i].className='opt'+(matched.has(x.i)?' ok':selR===x.i?' sel':'')})};
+  const tryM=()=>{if(selL==null||selR==null)return;
+    if(selL===selR){matched.add(selL);speak(q.pairs[selL][0]);ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD);ctx.hint.textContent='';selL=selR=null;paint();
+      if(matched.size===n){const stars=mist<=1?3:mist<=3?2:1;ctx.msg.textContent='כל הזוגות נמצאו! '+'⭐'.repeat(stars);ctx.finish(stars)}}
+    else{mist++;const a=bl[selL],b=br[selR];a.classList.add('no');b.classList.add('no');ctx.msg.className='msg try';ctx.msg.textContent='לא בדיוק, נסי זוג אחר 💕';
+      setTimeout(()=>{selL=selR=null;paint()},450)}};
+  L.forEach(x=>{const b=h('button',{class:'opt',dir:'ltr',onclick:()=>{if(matched.has(x.i))return;selL=x.i;paint();tryM()}},x.t);bl[x.i]=b;cl.append(b)});
+  R.forEach(x=>{const b=h('button',{class:'opt',dir:'rtl',onclick:()=>{if(matched.has(x.i))return;selR=x.i;paint();tryM()}},x.t);br[x.i]=b;cr.append(b)});
+  cols.append(cr,cl);card.append(cols);paint();
+}
+function rSpell(q,card,ctx){
+  card.append(h('div',{class:'task'},'בנו את המילה מהאותיות'));
+  card.append(h('div',{class:'big',style:'font-size:64px'},q.em),h('div',{class:'clue'},q.he+'  ',h('button',{class:'speak',onclick:()=>speak(q.w)},'🔊')));
+  const built=h('div',{class:'built'}),chips=h('div',{class:'chips'});
+  let letters=shuf(q.w.split(''),q.w.length*13+V.q),tries=0,cur=[],used=new Set(),locked=ctx.done;
+  if(letters.join('')===q.w)letters.reverse();
+  const slots=()=>{built.innerHTML='';for(let i=0;i<q.w.length;i++)built.append(h('div',{class:'slot'+(cur[i]?' f':'')},cur[i]?cur[i].c:''))};
+  const bs=letters.map((c,i)=>{const b=h('button',{class:'chip',onclick:()=>{if(locked||used.has(i))return;used.add(i);b.classList.add('used');cur.push({c,i});slots();if(cur.length===q.w.length)check()}},c);return b});
+  const undo=h('button',{class:'chip',title:'מחיקה',onclick:()=>{if(locked||!cur.length)return;const x=cur.pop();used.delete(x.i);bs[x.i].classList.remove('used');slots()}},'⌫');
+  const check=()=>{const w=cur.map(x=>x.c).join('');
+    if(w===q.w){locked=true;built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD)+' '+'⭐'.repeat(3-tries);ctx.hint.textContent='';speak(q.w);ctx.finish(3-tries)}
+    else{tries++;ctx.msg.className='msg try';
+      if(tries>=2){locked=true;cur=q.w.split('').map((c,i)=>({c,i}));slots();built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));ctx.msg.textContent='זה בסדר, ככה לומדים! הנה המילה הנכונה 💚';ctx.finish(1)}
+      else{ctx.msg.textContent='כמעט! ננסה שוב מההתחלה 💕';ctx.hint.textContent='💡 האות הראשונה היא '+q.w[0].toUpperCase();setTimeout(()=>{cur=[];used.clear();bs.forEach(b=>b.classList.remove('used'));slots()},700)}}};
+  if(ctx.done){cur=q.w.split('').map(c=>({c}));}
+  slots();bs.forEach(b=>chips.append(b));chips.append(undo);card.append(built,chips);
+  if(ctx.done)built.querySelectorAll('.slot').forEach(s=>s.classList.add('ok'));
+}
+function rCloze(q,card,ctx){
+  card.append(h('div',{class:'task'},q.task));
+  const blanks=q.parts.filter(p=>typeof p==='object');
+  let vals=ctx.done?blanks.map(b=>b.a):blanks.map(()=>null),ok=blanks.map(()=>!!ctx.done),act=0,tries=0,locked=ctx.done;
+  const story=h('div',{class:'story'}),chips=h('div',{class:'chips'});
+  const draw=()=>{story.innerHTML='';let bi=0;q.parts.forEach(p=>{
+    if(typeof p==='string'){p.split('\n').forEach((line,li)=>{if(li)story.append(h('br'));story.append(line)})}
+    else{const i=bi++;story.append(h('button',{class:'blank'+(ok[i]?' ok':'')+(i===act&&!ok[i]?' act':''),onclick:()=>{if(locked||ok[i])return;act=i;if(vals[i]){vals[i]=null}draw();drawChips()}},vals[i]||'      '))}})};
+  const drawChips=()=>{chips.innerHTML='';q.bank.forEach(w=>{const u=q.uniq&&vals.includes(w);chips.append(h('button',{class:'chip'+(u?' used':''),onclick:()=>{if(locked||u)return;
+      let i=ok[act]?vals.findIndex((v,k)=>!ok[k]&&!v):act;if(i<0)i=vals.findIndex((v,k)=>!ok[k]);if(i<0)return;vals[i]=w;speak(w);
+      const nx=vals.findIndex((v,k)=>!ok[k]&&!v);act=nx<0?i:nx;draw();drawChips()}},w))})};
+  const chk=h('button',{class:'btn',style:'display:block;margin:14px auto 0',onclick:()=>{
+    if(locked)return;if(vals.some((v,i)=>!ok[i]&&!v)){ctx.msg.className='msg try';ctx.msg.textContent='עוד יש חורים ריקים, נשלים אותם קודם 💕';return}
+    tries++;let bad=0;blanks.forEach((b,i)=>{if(vals[i]===b.a)ok[i]=true;else bad++});
+    if(!bad){locked=true;draw();const st=Math.max(1,4-tries);ctx.msg.className='msg good';ctx.msg.textContent=pick(GOOD)+' '+'⭐'.repeat(st);ctx.hint.textContent='';ctx.finish(st);return}
+    if(tries>=3){locked=true;blanks.forEach((b,i)=>{vals[i]=b.a;ok[i]=true});draw();drawChips();ctx.msg.className='msg try';ctx.msg.textContent='זה בסדר, ככה לומדים! הנה הנוסח הנכון 💚';ctx.finish(1);return}
+    blanks.forEach((b,i)=>{if(!ok[i])vals[i]=null});act=vals.findIndex((v,k)=>!ok[k]);draw();drawChips();
+    ctx.msg.className='msg try';ctx.msg.textContent='יפה, '+(blanks.length-bad)+' נכונות! נסי שוב את השאר 💕';ctx.hint.textContent='💡 קראי את כל המשפט ובדקי אם הוא הגיוני'}},'בדיקה ✔');
+  draw();drawChips();card.append(story,chips,chk);
+  if(ctx.done)chk.style.display='none';
+}
+
+home();
+</script>
+</body>
+</html>

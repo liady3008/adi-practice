@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן במדעים: מתכות ומשאבי טבע</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f45fa5;--pink-soft:#fde4f0;--blue:#2f9bff;--green:#00a86b;--green-soft:#d9f5e8;--red:#ff6a1f;--red-soft:#ffe6d9;--ink:#2b2b33;--mute:#6d6d7a;--card:#fbf9fa;--line:#d9d6da}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f1f3;color:var(--ink);font-family:Heebo,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:30px;margin:8px 0 4px}
+h1::after{content:"";display:block;width:90px;height:3px;background:var(--pink);margin-top:8px}
+h2{color:var(--pink);font-size:24px;margin:34px 0 12px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+.intro p{margin:4px 0}
+.name{display:flex;gap:10px;align-items:center;margin-top:10px}
+.name input{flex:1;max-width:260px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px 14px;margin:16px 0}
+.card.bonus{background:#fff8e1;border:2px dashed #f2b01e}
+.num{position:absolute;top:0;right:0;background:var(--blue);color:#fff;font-weight:700;min-width:30px;text-align:center;padding:2px 8px;border-radius:0 12px 0 8px}
+.bonus .num{background:#f2b01e;color:#4a3300;padding:2px 12px}
+.badge{display:inline-block;background:#f2b01e;color:#4a3300;font-weight:700;border-radius:20px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.q{font-size:18px;margin:6px 34px 12px 0;font-weight:500}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;background:transparent;border:2px solid transparent;border-radius:8px;padding:9px 12px;margin:5px 0;cursor:pointer;color:var(--mute)}
+.opt::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#f4b6d3}
+.opt:hover{background:#f0eef0}
+.opt.sel{background:#e8f4ff;border-color:var(--blue);color:var(--ink);font-weight:700}
+.opt.sel::before{background:var(--blue)}
+.opt.ok{background:var(--green);color:#fff;font-weight:700;border-color:var(--green)}
+.opt.ok::before{content:"✓";background:none;width:auto;height:auto;border-radius:0}
+.opt.bad{background:var(--red);color:#fff;font-weight:700;border-color:var(--red)}
+.opt.bad::before{content:"✕";background:none;width:auto;height:auto;border-radius:0}
+.opt.reveal{border-color:var(--green);color:var(--ink);font-weight:700}
+.locked .opt{cursor:default}
+.locked .opt:hover{background:transparent}
+.locked .opt.sel:not(.ok):not(.bad){background:transparent}
+input.txt,select{font:inherit;padding:7px 10px;border:1px solid #bbb;border-radius:8px;background:#efeff0;color:var(--ink)}
+input.txt{width:100%;max-width:340px}
+.fill{font-size:18px;line-height:2.4;margin:6px 34px 10px 0}
+.fill select{margin:0 4px}
+.ordrow{display:flex;align-items:center;gap:12px;margin:8px 0}
+.ordrow select{flex:none;width:70px}
+.foot{border-top:1px solid var(--line);margin-top:14px;padding-top:8px;font-size:15px;min-height:30px}
+.foot .good{color:var(--green);font-weight:700}
+.foot .wrong{color:var(--red);font-weight:700}
+.why{color:var(--mute);margin-top:4px}
+.field-ok{outline:3px solid var(--green)}
+.field-bad{outline:3px solid var(--red)}
+button.main{font:inherit;font-weight:700;background:var(--pink);color:#fff;border:0;border-radius:30px;padding:12px 34px;font-size:18px;cursor:pointer}
+button.chk{font-size:16px;padding:7px 22px;margin-top:12px}
+button.main.alt{background:#fff;color:var(--pink);border:2px solid var(--pink)}
+button.main:hover{filter:brightness(.95)}
+.warn{color:var(--red);font-weight:700;margin:10px 0;min-height:24px}
+.result{background:#fff;border:2px solid var(--pink);border-radius:14px;padding:18px 22px;margin:18px 0;display:none}
+.result .big{font-size:40px;font-weight:700;color:var(--pink)}
+.progress{position:sticky;top:0;background:#f1f1f3;padding:8px 0;z-index:5;font-size:15px;color:var(--mute)}
+.bar{height:8px;background:#ddd;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>מבחן במדעים: מתכות ומשאבי טבע</h1>
+  <div class="intro">
+    <p>כיתה ה'. במבחן 25 שאלות, ובסופו שלוש שאלות בונוס.</p>
+    <p>אחרי כל תשובה תקבלי משוב. אם טעית, יש ניסיון נוסף. אם גם הוא שגוי, תוצג התשובה הנכונה עם הסבר.</p>
+    <p>שאלות הבונוס הן מחוץ לחומר הלימוד, והן רשות.</p>
+    <div class="name"><label for="nm">שם התלמידה:</label><input id="nm" type="text" maxlength="40"></div>
+  </div>
+  <div class="progress" id="prog">ענית על 0 מתוך 25 שאלות<div class="bar"><i id="barfill"></i></div></div>
+
+  <div id="quiz"></div>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const MC=(q,opts,a,why,extra)=>Object.assign({t:'mc',q,opts,a,why},extra||{});
+const SECTIONS=[
+{title:'מתכות',qs:[
+ MC('מה משותף לכל המתכות הבאות: זהב, כסף, נחושת, ברזל ועופרת?',['כולן בצבע צהוב','כולן מוליכות חשמל','כולן רכות','כולן משמיעות צליל נמוך בהקשה'],1,'כל המתכות האלה מוליכות חשמל. הצבע והקושי שונים ביניהן, והצליל בהקשה גבוה.'),
+ MC('זהב, כסף, נחושת, ברזל ועופרת הן מתכות. באיזו תכונה הן נבדלות זו מזו?',['ברק','מוליכות חום','צבע','ניתנות לריקוע'],2,'הצבע שונה בין המתכות: זהב צהוב, נחושת כתומה והשאר אפורות. ברק, מוליכות חום וריקוע משותפים לכולן.'),
+ MC('מהו מצב הצבירה האופייני של מתכות כמו זהב, כסף וברזל בטמפרטורת החדר?',['גז','מוצק','נוזל','תלוי בצבע המתכת'],1,'רוב המתכות, ובהן זהב, כסף וברזל, מוצקות בטמפרטורת החדר.'),
+ MC('מה משותף לזהב ולעופרת?',['שתיהן קשות מאוד','שתיהן בצבע כתום','שתיהן אינן מוליכות חום','שתיהן רכות'],3,'זהב ועופרת רכות. כסף, נחושת וברזל קשות.'),
+ MC('מה משותף לכסף, לברזל ולעופרת?',['כולן בצבע אפור','כולן בצבע כתום','כולן משמשות לחוטי חשמל','כולן רכות'],0,'כסף, ברזל ועופרת בצבע אפור. הזהב צהוב והנחושת כתומה.'),
+ MC('מה נשמע כאשר מקישים על מתכת?',['צליל גבוה','צליל נמוך ועמום','אין צליל כלל','צליל שמשתנה לפי הצבע'],0,'מתכות משמיעות צליל גבוה בהקשה.'),
+ MC('איזו מתכת משמשת בדרך כלל לייצור חוטי חשמל?',['זהב','ברזל','נחושת','עופרת'],2,'שימוש נפוץ בנחושת הוא חוטי חשמל.'),
+ {t:'fill',q:'השלימו את תהליך היציקה:',text:'ביציקה מחממים את המתכת לטמפרטורה {0} מטמפרטורת ההתכה שלה, עד שהיא הופכת {1}. יוצקים אותה לתבנית ומחכים עד שהיא {2}.',blanks:[{o:['נמוכה','גבוהה'],a:1},{o:['מוצקה','נוזלית'],a:1},{o:['מתאדה','מתמצקת'],a:1}],why:'ביציקה מחממים מעל טמפרטורת ההתכה, המתכת נעשית נוזלית, ומוציאים את המוצר מהתבנית רק לאחר שהתמצק.'},
+ MC('מתי מוציאים את המוצר מהתבנית בשיטת היציקה?',['מיד כשיוצקים את המתכת','לפני שמחממים את המתכת','לאחר שהמתכת התמצקה','כשהמתכת עדיין נוזלית'],2,'מוציאים את המוצר מהתבנית רק לאחר שהמתכת התמצקה.'),
+ {t:'fill',q:'השלימו את תהליך החישול:',text:'בחישול מחממים את המתכת לטמפרטורה {0} מטמפרטורת ההתכה שלה. המתכת נשארת {1} אך היא רכה, ואז {2} עליה עד שהיא מתעצבת לצורה הרצויה.',blanks:[{o:['גבוהה','נמוכה'],a:1},{o:['נוזלית','מוצקה'],a:1},{o:['חותכים','מכים'],a:1}],why:'חישול הוא עיצוב מתכת על ידי חימום מתחת לטמפרטורת ההתכה והכאה עליה, כשהיא עדיין מוצקה ורכה.'},
+ MC('באיזו שיטת עיבוד מחממים את המתכת לטמפרטורה נמוכה מטמפרטורת ההתכה ומכים עליה?',['יציקה','עיבוד שבבי','חישול','אף אחת מהשיטות'],2,'זו שיטת החישול. ביציקה מחממים מעל טמפרטורת ההתכה, ובעיבוד שבבי אין צורך בחימום.'),
+ {t:'open',q:'רוב המתכות מוצקות בטמפרטורת החדר. ישנה מתכת אחת שהיא נוזלית בטמפרטורת החדר. מהי? כתבו את שם המתכת במילה אחת.',accept:['כספית','mercury'],show:'כספית',why:'המתכת הנוזלית בטמפרטורת החדר היא כספית.'}
+]},
+{title:'משאבי טבע',qs:[
+ {t:'fill',q:'השלימו את ההגדרה:',text:'משאבי טבע הם חומרים, מקורות אנרגיה או יצורים חיים הקיימים {0}, שהאדם מנצל {1}.',blanks:[{o:['במפעלים','בטבע'],a:1},{o:['לנזקו','לתועלתו'],a:1}],why:'משאבי טבע הם חומרים, מקורות אנרגיה או יצורים חיים הקיימים בטבע, שהאדם מנצל לתועלתו.'},
+ MC('איזה מהפריטים הבאים הוא משאב טבע?',['מכונית','אוויר','כיסא פלסטיק','טלוויזיה'],1,'האוויר קיים בטבע והאדם מנצל אותו. שאר הפריטים הם מוצרים שהאדם יצר.'),
+ MC('איזה צורך של האדם מספק האוויר?',['מזון','שתייה','נשימה','ביגוד'],2,'האוויר מספק לאדם את הצורך בנשימה.'),
+ MC('איזה צורך של האדם מספקים הדגים?',['נשימה','מזון','ביגוד','תנועה קלה'],1,'דגים הם יצורים חיים המשמשים את האדם למזון.'),
+ MC('איזה מהמשאבים הבאים הוא משאב מתחדש?',['נפט','פחם אבן','גז טבעי','אור השמש'],3,'השימוש באור השמש אינו מפחית את כמותו, ולכן הוא משאב מתחדש. נפט, פחם וגז טבעי הם משאבים מתכלים.'),
+ MC('מדוע פחם אבן נחשב למשאב מתכלה?',['כי קצב השימוש בו גדול בהרבה מקצב היווצרותו','כי הוא נמצא רק בעומק הים','כי אין לאדם שימוש בו','כי הוא נוצר תוך ימים ספורים'],0,'היווצרות פחם אורכת מיליוני שנים, והשימוש בו מהיר בהרבה, ולכן הוא יתכלה לפני שתיווצר כמות חדשה.'),
+ MC('איזה משפט מתאר משאב מתחדש?',['משאב שאי אפשר להשתמש בו','משאב שנוצר רק בתהליך של מיליוני שנים','משאב שהשימוש בו אינו מפחית את כמותו, או שקצב התחדשותו גדול מקצב השימוש בו','משאב שנמצא רק מתחת לאדמה'],2,'במשאב מתחדש השימוש אינו מפחית את כמותו, או שקצב ההתחדשות גדול מקצב השימוש.'),
+ MC('איזה מהמשאבים הבאים הוא משאב מתכלה?',['אור השמש','אנרגיה הידרואלקטרית','גז טבעי','אנרגיה גיאותרמית'],2,'גז טבעי נוצר באיטיות רבה, ולכן הוא מתכלה. שאר המשאבים ברשימה מתחדשים.'),
+ MC('איזה מהמשאבים הבאים הוא יצור חי?',['אוויר','נפט','מים','דגים'],3,'דגים הם יצורים חיים. אוויר, נפט ומים הם חומרים דוממים.'),
+ MC('איזה מהמשאבים הבאים הוא חומר דומם?',['יערות','דגים','מלחים','עצי פרי'],2,'מלחים הם חומר דומם. יערות, דגים ועצי פרי הם יצורים חיים.'),
+ MC('לפי הנלמד, איזה מהצרכים הבאים אינו חיוני להישרדות אלא משפר את איכות החיים?',['נשימה','שתייה','ביגוד','מזון'],2,'נשימה, שתייה ומזון חיוניים להישרדות. ביגוד סווג כצורך לא חיוני.'),
+ MC('משאבים מתכתיים מופקים מהאדמה. איזה צורך הם עוזרים לספק?',['שתייה','נשימה','בניית מבנים','ייצור מזון'],2,'מתכות משמשות לבניית מבנים, להכנת כלי בישול ולהכנת כלי הגנה.'),
+ {t:'order',q:'סדרו את שלבי התהליך שעובר המשאב עד שהוא הופך למוצר. כתבו לכל שלב מספר מ-1 עד 6.',steps:['מציאת מקור המשאב בטבע','כריית המשאב ממקורו בטבע','עיבוד המשאב','הפקת חומר גלם מהמשאב','עיבוד חומר הגלם','ייצור המוצר מחומר הגלם'],shuffle:[3,0,5,2,4,1],why:'הסדר הנכון: מציאת המקור, כריית המשאב, עיבוד המשאב, הפקת חומר גלם, עיבוד חומר הגלם וייצור המוצר.'}
+]}
+];
+const BONUS=[
+ MC('איזו מבין המתכות הבאות נמשכת אל מגנט?',['זהב','כסף','נחושת','ברזל'],3,'ברזל הוא מתכת מגנטית. זהב, כסף, נחושת ועופרת אינם נמשכים אל מגנט.',{bonus:true}),
+ MC('איזה מהבאים הוא מקור אנרגיה מתחדש?',['פחם','אנרגיית רוח','נפט','גז טבעי'],1,'הרוח אינה נגמרת בשימוש, ולכן אנרגיית רוח היא מקור מתחדש.',{bonus:true}),
+ MC('מהו יתרון של מחזור מתכות?',['מגדיל את כמות העפרות בטבע','מעלה את קצב השימוש במשאבים','חוסך משאבי טבע ומפחית פסולת','הופך מתכות ללא מוליכות'],2,'מחזור מאפשר להשתמש שוב במתכת קיימת, ולכן חוסך משאבי טבע ומפחית פסולת.',{bonus:true})
+];
+
+let all=[],state=[],st=[];
+const quiz=document.getElementById('quiz');
+function norm(x){return x.trim().toLowerCase().replace(/[.,!?"'׳״\s]/g,'').replace(/^ה/,'');}
+function h(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function build(){
+  let n=0;
+  SECTIONS.forEach(sec=>{
+    quiz.appendChild(h('h2',null,esc(sec.title)));
+    sec.qs.forEach(q=>addQ(q,++n));
+  });
+  quiz.appendChild(h('h2',null,'שאלות בונוס'));
+  quiz.appendChild(h('p','why','שאלות אלה אינן מחומר הלימוד. הן רשות ומיועדות להתנסות נוספת.'));
+  BONUS.forEach((q,i)=>addQ(q,'⭐'+(i+1)));
+}
+
+function addQ(q,label){
+  const idx=all.length;all.push(q);state.push(null);st.push({att:0,done:false,res:null});
+  const card=h('div','card'+(q.bonus?' bonus':''));
+  card.appendChild(h('div','num',label));
+  if(q.bonus)card.appendChild(h('div','badge','שאלת בונוס מחוץ לחומר'));
+  card.appendChild(h('div','q',esc(q.q)));
+  const body=h('div','body');card.appendChild(body);
+  if(q.t==='mc'){
+    q.opts.forEach((o,i)=>{
+      const b=h('button','opt',esc(o));b.type='button';
+      b.onclick=()=>{if(st[idx].done||b.disabled)return;state[idx]=i;attempt(idx,i===q.a);};
+      body.appendChild(b);
+    });
+  }else if(q.t==='open'){
+    const inp=h('input','txt');inp.type='text';inp.maxLength=40;inp.setAttribute('aria-label','תשובה');
+    inp.oninput=()=>{state[idx]=inp.value;};body.appendChild(inp);
+  }else if(q.t==='fill'){
+    state[idx]=q.blanks.map(()=>-1);
+    const d=h('div','fill');
+    let html=esc(q.text);
+    q.blanks.forEach((b,i)=>{
+      html=html.replace('{'+i+'}','<select data-i="'+i+'"><option value="-1">בחרי</option>'+b.o.map((o,k)=>'<option value="'+k+'">'+esc(o)+'</option>').join('')+'</select>');
+    });
+    d.innerHTML=html;
+    d.querySelectorAll('select').forEach(sl=>sl.onchange=()=>{state[idx][+sl.dataset.i]=+sl.value;});
+    body.appendChild(d);
+  }else if(q.t==='order'){
+    state[idx]=q.steps.map(()=>0);
+    q.shuffle.forEach(si=>{
+      const r=h('div','ordrow');
+      const sl=h('select',null,'<option value="0">בחרי</option>'+q.steps.map((_,k)=>'<option value="'+(k+1)+'">'+(k+1)+'</option>').join(''));
+      sl.dataset.si=si;sl.onchange=()=>{state[idx][si]=+sl.value;};
+      r.appendChild(sl);r.appendChild(h('span',null,esc(q.steps[si])));body.appendChild(r);
+    });
+  }
+  if(q.t!=='mc'){
+    const btn=h('button','main alt chk','בדיקת התשובה');btn.type='button';
+    btn.onclick=()=>{
+      if(st[idx].done)return;
+      if(!answered(idx)){card.querySelector('.foot').innerHTML='<span class="wrong">יש להשיב לפני הבדיקה.</span>';return;}
+      attempt(idx,correct(idx));
+    };
+    card.appendChild(btn);q.btn=btn;
+  }
+  card.appendChild(h('div','foot',''));
+  quiz.appendChild(card);
+  q.card=card;q.body=body;
+}
+
+function answered(i){
+  const q=all[i],s=state[i];
+  if(q.t==='open')return !!(s&&s.trim());
+  if(q.t==='fill')return s.every(v=>v>=0);
+  if(q.t==='order')return s.every(v=>v>0);
+  return s!==null;
+}
+function correct(i){
+  const q=all[i],s=state[i];
+  if(q.t==='mc')return s===q.a;
+  if(q.t==='open')return !!s&&q.accept.some(a=>norm(a)===norm(s));
+  if(q.t==='fill')return q.blanks.every((b,k)=>s[k]===b.a);
+  if(q.t==='order')return s.every((v,k)=>v===k+1);
+}
+function answerText(q){
+  if(q.t==='open')return 'התשובה הנכונה: '+esc(q.show)+'. ';
+  if(q.t==='fill')return 'התשובה הנכונה: '+q.blanks.map(b=>esc(b.o[b.a])).join(' ← ')+'. ';
+  if(q.t==='order')return 'הסדר הנכון: '+q.steps.map((x,k)=>(k+1)+'. '+esc(x)).join(' ');
+  return 'התשובה הנכונה מסומנת בירוק. ';
+}
+
+function attempt(i,ok){
+  const q=all[i],s=st[i],foot=q.card.querySelector('.foot');
+  s.att++;
+  if(q.t==='mc'){
+    const b=q.body.children[state[i]];
+    if(ok)b.classList.add('ok');else{b.classList.add('bad');b.disabled=true;}
+  }
+  if(ok){
+    s.done=true;s.res=s.att===1?'first':'second';
+    foot.innerHTML='<span class="good">'+(s.att===1?'נכון מאוד!':'נכון! הצלחת בניסיון השני.')+'</span><div class="why">'+esc(q.why)+'</div>';
+  }else if(s.att===1){
+    foot.innerHTML='<span class="wrong">לא נכון. יש לך ניסיון נוסף, נסי שוב.</span>';
+  }else{
+    s.done=true;s.res='fail';
+    foot.innerHTML='<span class="wrong">לא נכון.</span><div class="why">'+answerText(q)+(q.t==='order'?'':esc(q.why))+'</div>';
+    if(q.t==='mc'){q.body.children[q.a].classList.add('reveal');}
+  }
+  if(s.done){
+    q.card.classList.add('locked');
+    if(q.btn)q.btn.style.display='none';
+    if(q.t==='open'){const inp=q.body.querySelector('input');inp.disabled=true;inp.classList.add(ok?'field-ok':'field-bad');}
+    if(q.t==='fill'){q.body.querySelectorAll('select').forEach((sl,k)=>{sl.disabled=true;sl.classList.add(state[i][k]===q.blanks[k].a?'field-ok':'field-bad');});}
+    if(q.t==='order'){q.body.querySelectorAll('select').forEach(sl=>{sl.disabled=true;sl.classList.add(+sl.value===+sl.dataset.si+1?'field-ok':'field-bad');});}
+    if(q.t==='mc')[...q.body.children].forEach(b=>b.disabled=true);
+  }
+  upd();
+}
+
+function upd(){
+  let c=0;for(let i=0;i<25;i++)if(st[i].done)c++;
+  document.getElementById('prog').firstChild.nodeValue='סיימת '+c+' מתוך 25 שאלות';
+  document.getElementById('barfill').style.width=(c/25*100)+'%';
+  const r=document.getElementById('result');
+  if(c<25){r.style.display='none';return;}
+  const cnt=(from,to,k)=>{let n=0;for(let i=from;i<to;i++)if(st[i].res===k)n++;return n;};
+  const nm=document.getElementById('nm').value.trim();
+  const bd=BONUS.every((_,k)=>st[25+k].done);
+  r.style.display='block';
+  r.innerHTML=(nm?'<div>'+esc(nm)+'</div>':'')+'<div>סיכום המבחן</div><div class="big">'+cnt(0,25,'first')+' מתוך 25</div><p>תשובות נכונות בניסיון הראשון.</p><p>נכון בניסיון השני: '+cnt(0,25,'second')+'. נדרש הסבר: '+cnt(0,25,'fail')+'.</p>'+
+   (bd?'<p>שאלות בונוס: '+cnt(25,28,'first')+' נכונות בניסיון הראשון, '+cnt(25,28,'second')+' בניסיון השני, ו-'+cnt(25,28,'fail')+' עם הסבר.</p>':'<p>שאלות הבונוס עדיין מחכות לך בסוף העמוד.</p>')+
+   '<button class="main alt" id="again">מבחן חדש</button>';
+  document.getElementById('again').onclick=()=>location.reload();
+}
+build();upd();
+</script>
+</body>
+</html>
