@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מתמטיקה</title>
+<style>
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font-family:Heebo,Arial,sans-serif;background:#f1f1f3}
+.bar{flex:none;display:flex;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid #e6e3ea}
+.seg{flex:1;font:inherit;font-weight:700;font-size:16px;min-height:44px;border:2px solid #d9d6da;background:#fff;color:#2b2b33;border-radius:12px;cursor:pointer}
+.seg[aria-selected="true"]{background:#f45fa5;border-color:#f45fa5;color:#fff}
+#tb[aria-selected="true"]{background:#7a5cf0;border-color:#7a5cf0}
+main{flex:1;min-height:0}
+iframe{display:block;width:100%;height:100%;border:0;background:transparent}
+</style>
+</head>
+<body>
+<div class="bar" role="tablist">
+  <button class="seg" id="ta" role="tab" type="button">פרק א׳</button>
+  <button class="seg" id="tb" role="tab" type="button">פרק ב׳ 🔥 מאתגר</button>
+</div>
+<main id="main"></main>
+<script>
+/* פרק א׳ ופרק ב׳ הם קבצים נפרדים: math.html ו-math2.html */
+var CH={a:{btn:document.getElementById('ta'),src:'math.html'},b:{btn:document.getElementById('tb'),src:'math2.html'}};
+var main=document.getElementById('main');
+function show(id){
+  Object.keys(CH).forEach(function(k){
+    var c=CH[k];c.btn.setAttribute('aria-selected',String(k===id));
+    if(c.frame)c.frame.style.display=k===id?'block':'none';
+  });
+  var c=CH[id];
+  if(!c.frame){var f=document.createElement('iframe');f.src=c.src;f.title=c.btn.textContent;main.appendChild(f);c.frame=f;}
+}
+CH.a.btn.onclick=function(){show('a');};
+CH.b.btn.onclick=function(){show('b');};
+show('a');
+</script>
+</body>
+</html>

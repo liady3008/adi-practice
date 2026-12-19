@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרגול למבחן במתמטיקה: פרק ב׳ מאתגר</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f45fa5;--pink-soft:#fde4f0;--blue:#7a5cf0;--blue-soft:#eeeaff;--green:#00a86b;--green-soft:#d9f5e8;--amber:#f2a33a;--amber-soft:#fff1dc;--ink:#2b2b33;--mute:#6d6d7a;--card:#fbf9fa;--line:#d9d6da}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f1f3;color:var(--ink);font-family:Heebo,Arial,sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 70px}
+h1{font-size:28px;margin:8px 0 4px}
+h1::after{content:"";display:block;width:90px;height:3px;background:var(--pink);margin-top:8px}
+h2{color:var(--pink);font-size:22px;margin:34px 0 10px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0}
+.intro p{margin:4px 0}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 18px 14px;margin:14px 0}
+.num{position:absolute;top:0;right:0;background:var(--blue);color:#fff;font-weight:700;min-width:32px;text-align:center;padding:2px 9px;border-radius:0 14px 0 9px}
+.q{font-size:19px;margin:4px 30px 12px 0;font-weight:500}
+.fig{margin:6px 0 14px;text-align:center}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto;direction:ltr}
+.cap{font-weight:700;color:var(--mute);font-size:15px;margin-bottom:4px}
+.bigex{font-size:26px;font-weight:500;text-align:center;margin:4px 0 12px}
+.ex{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:.95em;direction:ltr}
+.fr i{font-style:normal;padding:0 4px}
+.fr i:first-child{border-bottom:2px solid currentColor}
+.mx{display:inline-flex;align-items:center;gap:3px;direction:ltr;vertical-align:middle}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;text-align:right;font:inherit;font-size:18px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0;cursor:pointer;color:var(--ink)}
+.opt::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#f4b6d3}
+.opt:active{background:var(--blue-soft)}
+.opt.ok{background:var(--green);color:#fff;font-weight:700;border-color:var(--green)}
+.opt.ok::before{content:"✓";background:none;width:auto;height:auto}
+.opt.miss{background:var(--amber-soft);border-color:var(--amber);color:var(--mute)}
+.opt.reveal{border-color:var(--green);background:var(--green-soft);font-weight:700}
+.locked .opt{cursor:default}
+input.txt{font:inherit;font-size:20px;padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:center;direction:ltr;width:130px}
+input.txt:focus{outline:3px solid var(--blue-soft);border-color:var(--blue)}
+.fi{display:inline-flex;flex-direction:column;align-items:center;gap:5px;vertical-align:middle}
+.fi input{width:86px}
+.fi b{display:block;width:86px;height:3px;background:var(--ink);border-radius:2px}
+.mi{display:flex;align-items:center;gap:12px;direction:ltr;justify-content:flex-end}
+.mi>input{width:86px}
+.row{display:flex;align-items:center;gap:10px;justify-content:flex-start}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+.field-ok{border-color:var(--green)!important;background:var(--green-soft)!important}
+.field-bad{border-color:var(--amber)!important;background:var(--amber-soft)!important}
+.part{fill:#fff;stroke:#555;stroke-width:2;cursor:pointer;transition:fill .15s}
+.part.on{fill:var(--pink)}
+.locked .part{cursor:default}
+button.main{font:inherit;font-weight:700;background:var(--pink);color:#fff;border:0;border-radius:30px;padding:12px 30px;font-size:18px;cursor:pointer;min-height:48px}
+button.chk{font-size:17px;padding:9px 26px;margin-top:12px;min-height:44px}
+button.main.alt{background:#fff;color:var(--pink);border:2px solid var(--pink)}
+.foot{border-top:1px solid var(--line);margin-top:14px;padding-top:8px;font-size:16px;min-height:30px}
+.foot .good{color:var(--green);font-weight:700}
+.foot .try{color:#b9700f;font-weight:700}
+.why{color:var(--mute);margin-top:4px}
+.progress{position:sticky;top:0;background:#f1f1f3;padding:8px 0;z-index:5;font-size:15px;color:var(--mute)}
+.progress .top{display:flex;justify-content:space-between;align-items:center}
+.stars{font-weight:700;color:#b9700f;background:var(--amber-soft);border-radius:20px;padding:1px 12px}
+.bar{height:8px;background:#ddd;border-radius:6px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .25s}
+.sec-badge{background:#fff;border:2px solid var(--pink);border-radius:14px;padding:10px 16px;margin:14px 0;font-weight:700;text-align:center;animation:pop .5s}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:20;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.plus{position:absolute;left:18px;top:10px;font-weight:700;color:#b9700f;animation:rise 1s forwards;pointer-events:none}
+.result{background:#fff;border:2px solid var(--pink);border-radius:16px;padding:18px 20px;margin:22px 0}
+.result .big{font-size:38px;font-weight:700;color:var(--pink)}
+.result table{width:100%;border-collapse:collapse;margin:10px 0}
+.result td{padding:7px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.result td+td{text-align:left;white-space:nowrap}
+.result .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes rise{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}
+.card.win{animation:pop .35s}
+@media(prefers-reduced-motion:reduce){.card.win,.sec-badge,.plus{animation:none}#toast,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>תרגול למבחן במתמטיקה: פרק ב׳</h1>
+  <div class="intro">
+    <p>כיתה ה'. 50 שאלות באותם נושאים, ברמה מאתגרת יותר: מספרים גדולים יותר, שאלות בכמה שלבים ושאלות חשיבה.</p>
+    <p>אחרי כל תשובה מתקבל משוב. אם טעית, יש רמז ועוד ניסיון. אחרי הניסיון השני מוצג הפתרון עם הסבר.</p>
+    <p>על כל תשובה נכונה מקבלים כוכבים: שני כוכבים בניסיון ראשון וכוכב אחד בניסיון שני.</p>
+  </div>
+  <div class="progress" id="prog"><div class="top"><span id="ptxt"></span><span class="stars" id="pstars">⭐ 0</span></div><div class="bar"><i id="barfill"></i></div></div>
+  <div id="quiz"></div>
+  <div id="result"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- עיצוב טקסט: [[3/5]] שבר, [[2 1/3]] מספר מעורב, {{...}} ביטוי משמאל לימין ---------- */
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function fr(s){return s.replace(/\[\[(?:(\d+)\s+)?(\d+)\/(\d+)\]\]/g,function(m,w,n,d){
+  var f='<span class="fr"><i>'+n+'</i><i>'+d+'</i></span>';
+  return w?'<span class="mx">'+w+f+'</span>':f;});}
+function fmt(s){return fr(esc(s)).replace(/\{\{([\s\S]*?)\}\}/g,function(m,x){return '<span class="ex">'+x+'</span>';});}
+function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+
+/* ---------- ציורים ---------- */
+var INK='#2b2b33',PINK='#f45fa5',FONT='Heebo,Arial,sans-serif';
+function svg(w,hh,inner,label){return '<svg viewBox="0 0 '+w+' '+hh+'" width="'+w+'" role="img" aria-label="'+label+'" style="direction:ltr">'+inner+'</svg>';}
+function txt(x,y,t,size,anchor,color,weight){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'middle')+'" font-size="'+(size||16)+'" font-family="'+FONT+'" fill="'+(color||INK)+'" font-weight="'+(weight||400)+'">'+t+'</text>';}
+function numberLine(min,max,ticks,labels,point){
+  var x0=34,x1=426,y=70;
+  function X(v){return x0+(v-min)/(max-min)*(x1-x0);}
+  var s='<line x1="'+(x0-14)+'" y1="'+y+'" x2="'+(x1+14)+'" y2="'+y+'" stroke="#444" stroke-width="3"/>';
+  ticks.forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+(y-9)+'" x2="'+X(v)+'" y2="'+(y+9)+'" stroke="#444" stroke-width="2"/>';});
+  labels.forEach(function(l){s+=txt(X(l[0]),y+32,l[1],17);});
+  var px=X(point);
+  s+='<path d="M'+px+' '+(y-8)+' L'+(px-9)+' '+(y-28)+' L'+(px+9)+' '+(y-28)+' Z" fill="'+PINK+'"/>'+txt(px,y-36,'?',24,'middle',PINK,700);
+  return svg(460,120,s,'ישר מספרים עם חץ');
+}
+function bars(list,w,hh,gap,perRow){
+  var s='',rows=Math.ceil(list.length/perRow);
+  list.forEach(function(b,i){
+    var gx=(i%perRow)*(w+gap)+4,gy=Math.floor(i/perRow)*(hh+gap)+4;
+    for(var k=0;k<b.n;k++){
+      s+='<rect x="'+(gx+k*w/b.n)+'" y="'+gy+'" width="'+(w/b.n)+'" height="'+hh+'" fill="'+(k<b.f?PINK:'#fff')+'" stroke="#555" stroke-width="2"/>';
+    }
+  });
+  var W=perRow*(w+gap)-gap+8;
+  return svg(W,rows*(hh+gap)-gap+8,s,'ציור של שלמים מחולקים לחלקים שווים');
+}
+function dots(total,filled,perRow){
+  var s='',r=15,d=40;
+  for(var i=0;i<total;i++){
+    s+='<circle cx="'+(r+4+(i%perRow)*d)+'" cy="'+(r+4+Math.floor(i/perRow)*d)+'" r="'+r+'" fill="'+(i<filled?PINK:'#fff')+'" stroke="#555" stroke-width="2"/>';
+  }
+  return svg(perRow*d+8,Math.ceil(total/perRow)*d+8,s,'עיגולים צבועים ולא צבועים');
+}
+function barChart(vals,labels,maxv,step){
+  var W=460,H=270,l=44,r=10,t=14,b=44,ph=H-t-b,pw=W-l-r,n=vals.length,s='';
+  for(var v=0;v<=maxv;v+=step){
+    var y=t+ph-v/maxv*ph;
+    s+='<line x1="'+l+'" y1="'+y+'" x2="'+(W-r)+'" y2="'+y+'" stroke="'+(v===0?'#444':'#ddd')+'" stroke-width="'+(v===0?2:1)+'"/>'+txt(l-8,y+5,v,14,'end','#555');
+  }
+  var bw=pw/n*0.58;
+  vals.forEach(function(v,i){
+    var x=l+(i+0.5)*pw/n-bw/2,bh=v/maxv*ph;
+    s+='<rect x="'+x+'" y="'+(t+ph-bh)+'" width="'+bw+'" height="'+bh+'" fill="#7fb8f5" stroke="#2f7fd0" stroke-width="2"/>'+txt(x+bw/2,H-b+24,labels[i],15);
+  });
+  return svg(W,H,s,'תרשים עמודות');
+}
+function sectorPath(cx,cy,r,i,n){
+  var a1=-Math.PI/2+i*2*Math.PI/n,a2=-Math.PI/2+(i+1)*2*Math.PI/n;
+  return 'M'+cx+' '+cy+' L'+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+' A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a2))+' '+(cy+r*Math.sin(a2))+' Z';
+}
+function shadeFig(shape,n){
+  var s='';
+  if(shape==='circle'){for(var i=0;i<n;i++)s+='<path class="part" data-i="'+i+'" d="'+sectorPath(100,100,90,i,n)+'"/>';return svg(200,200,s,'עיגול מחולק לחלקים שווים');}
+  var w=360,hh=80;for(var k=0;k<n;k++)s+='<rect class="part" data-i="'+k+'" x="'+(4+k*w/n)+'" y="4" width="'+(w/n)+'" height="'+hh+'"/>';
+  return svg(w+8,hh+8,s,'מלבן מחולק לחלקים שווים');
+}
+var RECT=(function(){
+  var s='<polygon points="70,40 260,40 260,140 70,140" fill="#fde4f0" stroke="#444" stroke-width="3"/>';
+  [[70,40],[260,40],[260,140],[70,140]].forEach(function(p,i){
+    var dx=i===0||i===3?1:-1,dy=i<2?1:-1;
+    s+='<path d="M'+(p[0]+12*dx)+' '+p[1]+' L'+(p[0]+12*dx)+' '+(p[1]+12*dy)+' L'+p[0]+' '+(p[1]+12*dy)+'" fill="none" stroke="#444" stroke-width="1.5"/>';
+  });
+  s+=txt(50,36,'א',22,'middle',INK,700)+txt(282,36,'ב',22,'middle',INK,700)+txt(282,166,'ג',22,'middle',INK,700)+txt(50,166,'ד',22,'middle',INK,700);
+  return svg(330,185,s,'מלבן אבגד');
+})();
+function polys(list){
+  var s='';
+  list.forEach(function(p,i){
+    var ox=i*115;
+    s+='<polygon points="'+p.map(function(q){return (q[0]+ox)+','+q[1];}).join(' ')+'" fill="#fde4f0" stroke="#444" stroke-width="3" stroke-linejoin="round"/>'+txt(ox+60,118,String(i+1),20,'middle',INK,700);
+  });
+  return svg(460,128,s,'ארבעה מרובעים ממוספרים');
+}
+var QUADS=polys([
+  [[15,80],[85,80],[105,25],[35,25]],
+  [[8,80],[112,80],[85,25],[35,25]],
+  [[60,10],[102,42],[60,92],[18,42]],
+  [[14,80],[100,86],[108,22],[30,40]]
+]);
+function triFig(list){
+  var sc=19,s='';
+  list.forEach(function(sd,i){
+    var a=sd[0],b=sd[1],c=sd[2],bw=230,bh=165;
+    var ox=(i%2)*bw+(bw-c*sc)/2,base=Math.floor(i/2)*bh+112;
+    var x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x));
+    var P=[[ox,base],[ox+c*sc,base],[ox+x*sc,base-y*sc]];
+    s+='<polygon points="'+P.map(function(p){return p.join(',');}).join(' ')+'" fill="#fde4f0" stroke="#444" stroke-width="3" stroke-linejoin="round"/>';
+    var cen=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+    [[P[0],P[1],c],[P[1],P[2],a],[P[2],P[0],b]].forEach(function(e){
+      var mx=(e[0][0]+e[1][0])/2,my=(e[0][1]+e[1][1])/2,vx=mx-cen[0],vy=my-cen[1],L=Math.hypot(vx,vy)||1;
+      s+=txt(mx+vx/L*15,my+vy/L*15+5,e[2],17,'middle','#555',700);
+    });
+    s+=txt((i%2)*bw+bw/2,Math.floor(i/2)*bh+152,'משולש '+(i+1),19,'middle',INK,700);
+  });
+  return svg(460,330,s,'ארבעה משולשים עם אורכי צלעות');
+}
+function EX(e){return '<div class="bigex">'+fmt('{{'+e+'}}')+'</div>';}
+
+/* ---------- בניית שאלות ---------- */
+function MC(q,opts,a,hint,why,fig){return {t:'mc',q:q,opts:opts,a:a,hint:hint,why:why,fig:fig};}
+function NUM(q,a,hint,why,fig){return {t:'num',q:q,a:a,hint:hint,why:why,fig:fig};}
+function FRAC(q,n,d,hint,why,fig){return {t:'frac',q:q,n:n,d:d,hint:hint,why:why,fig:fig};}
+function MIX(q,w,n,d,hint,why,fig){return {t:'mix',q:q,w:w,n:n,d:d,hint:hint,why:why,fig:fig};}
+function SHADE(q,shape,n,target,hint,why){return {t:'shade',q:q,shape:shape,n:n,target:target,hint:hint,why:why,fig:shadeFig(shape,n)};}
+function rng(a,b,n){var r=[];for(var i=0;i<=n;i++)r.push(a+i*(b-a)/n);return r;}
+function barsLab(list){
+  var s='',W=320,hh=34,gap=14,lx=14;
+  list.forEach(function(b,i){
+    var y=4+i*(hh+gap),tot=b.w.reduce(function(a,x){return a+x;},0),x=lx+18;
+    s+=txt(lx,y+hh/2+7,String(i+1),20,'middle',INK,700);
+    b.w.forEach(function(w,k){var pw=w/tot*W;s+='<rect x="'+x+'" y="'+y+'" width="'+pw+'" height="'+hh+'" fill="'+(k<b.f?PINK:'#fff')+'" stroke="#555" stroke-width="2"/>';x+=pw;});
+  });
+  return svg(lx+18+W+8,list.length*(hh+gap)+4,s,'ארבעה ציורים של מלבנים מחולקים וצבועים');
+}
+var PARA=(function(){
+  var s='<polygon points="100,40 300,40 250,130 50,130" fill="#fde4f0" stroke="#444" stroke-width="3" stroke-linejoin="round"/>';
+  s+=txt(88,32,'א',22,'middle',INK,700)+txt(314,32,'ב',22,'middle',INK,700)+txt(264,154,'ג',22,'middle',INK,700)+txt(36,154,'ד',22,'middle',INK,700);
+  s+=txt(200,30,'7',18,'middle','#555',700)+txt(292,92,'4',18,'start','#555',700);
+  return svg(340,170,s,'מקבילית אבגד');
+})();
+var LINES=(function(){
+  var s='<line x1="30" y1="60" x2="430" y2="60" stroke="#444" stroke-width="3"/><line x1="30" y1="160" x2="430" y2="160" stroke="#444" stroke-width="3"/><line x1="230" y1="14" x2="230" y2="206" stroke="#444" stroke-width="3"/>';
+  [[230,60],[230,160]].forEach(function(p){s+='<path d="M'+(p[0]+14)+' '+p[1]+' L'+(p[0]+14)+' '+(p[1]+14)+' L'+p[0]+' '+(p[1]+14)+'" fill="none" stroke="#444" stroke-width="1.5"/>';});
+  s+=txt(432,48,'ישר 1',17,'end',INK,700)+txt(432,148,'ישר 2',17,'end',INK,700)+txt(242,22,'ישר 3',17,'start',INK,700);
+  return svg(460,222,s,'שלושה ישרים: שניים מקבילים ושלישי חותך אותם');
+})();
+var QUADS2=polys([
+  [[10,25],[105,25],[105,80],[10,80]],
+  [[30,80],[100,80],[80,25],[10,25]],
+  [[60,10],[102,42],[60,92],[18,42]],
+  [[8,80],[112,80],[85,25],[35,25]]
+]);
+function tri2(list){
+  var s='';
+  list.forEach(function(t,i){
+    var ox=(i%2)*230,oy=Math.floor(i/2)*165;
+    var P=t.p.map(function(q){return [q[0]+ox,q[1]+oy];});
+    s+='<polygon points="'+P.map(function(p){return p.join(',');}).join(' ')+'" fill="#fde4f0" stroke="#444" stroke-width="3" stroke-linejoin="round"/>';
+    (t.right||[]).forEach(function(v){
+      var A=P[v],B=P[(v+1)%3],C=P[(v+2)%3],k=14;
+      var lb=Math.hypot(B[0]-A[0],B[1]-A[1]),lc=Math.hypot(C[0]-A[0],C[1]-A[1]);
+      var ux=(B[0]-A[0])/lb*k,uy=(B[1]-A[1])/lb*k,wx=(C[0]-A[0])/lc*k,wy=(C[1]-A[1])/lc*k;
+      s+='<path d="M'+(A[0]+ux)+' '+(A[1]+uy)+' L'+(A[0]+ux+wx)+' '+(A[1]+uy+wy)+' L'+(A[0]+wx)+' '+(A[1]+wy)+'" fill="none" stroke="#444" stroke-width="2"/>';
+    });
+    (t.ticks||[]).forEach(function(e){
+      var A=P[e],B=P[(e+1)%3],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,L=Math.hypot(B[0]-A[0],B[1]-A[1]),nx=-(B[1]-A[1])/L*8,ny=(B[0]-A[0])/L*8;
+      s+='<line x1="'+(mx-nx)+'" y1="'+(my-ny)+'" x2="'+(mx+nx)+'" y2="'+(my+ny)+'" stroke="#444" stroke-width="3"/>';
+    });
+    s+=txt((i%2)*230+115,oy+152,'משולש '+(i+1),19,'middle',INK,700);
+  });
+  return svg(460,330,s,'ארבעה משולשים עם סימונים');
+}
+var TRIS2=tri2([
+  {p:[[40,120],[190,120],[40,50]],right:[0]},
+  {p:[[40,125],[150,125],[40,15]],right:[0],ticks:[0,2]},
+  {p:[[30,125],[200,125],[115,25]],ticks:[1,2]},
+  {p:[[30,125],[200,105],[120,25]]}
+]);
+var CHART_CAP='<div class="cap">מספר הנקודות שצברה כל קבוצה בתחרות</div>';
+var CHART=CHART_CAP+barChart([30,45,60,15,50],['אריות','נמרים','דובים','זאבים','נשרים'],60,10);
+var NL1=numberLine(4000,5000,rng(4000,5000,10),[[4000,'4,000'],[4500,'4,500'],[5000,'5,000']],4700);
+var NL2=numberLine(0,1,rng(0,1,8),[[0,'0'],[1,'1']],0.625);
+var NL3=numberLine(1,3,rng(1,3,8),[[1,'1'],[2,'2'],[3,'3']],2.75);
+
+var SECTIONS=[
+{id:'ops',title:'חשבון: ארבע פעולות וסדר פעולות',qs:[
+ NUM('חשבו: {{3,408 × 25}}',85200,'כפל במספר 25 קל יותר אם כופלים במאה ואחר כך מחלקים בארבע.','{{3,408 × 100 = 340,800}} ואחר כך {{340,800 : 4 = 85,200}}. אפשר גם {{3,408 × 20 = 68,160}} ועוד {{3,408 × 5 = 17,040}}, ובסך הכול {{85,200}}.'),
+ NUM('חשבו: {{9,072 : 12}}',756,'בדקו קודם כמה פעמים 12 נכנס במספר 9,000 בערך. למשל {{12 × 700 = 8,400}}.','{{12 × 700 = 8,400}} ונשאר {{9,072 − 8,400 = 672}}. {{672 : 12 = 56}}, לכן התוצאה היא {{700 + 56 = 756}}. בדיקה: {{756 × 12 = 9,072}}.'),
+ NUM('חשבו לפי סדר הפעולות: {{100 − 4 × (13 + 7) + 18 : 3}}',26,'קודם סוגריים, אחר כך כפל וחילוק משמאל לימין, ורק בסוף חיבור וחיסור משמאל לימין.','קודם הסוגריים: {{13 + 7 = 20}}. אחר כך כפל: {{4 × 20 = 80}}, וגם חילוק: {{18 : 3 = 6}}. ובסוף {{100 − 80 + 6 = 26}}.'),
+ MC('היכן צריך לשים סוגריים כדי שתוצאת התרגיל {{5 + 3 × 6 − 2}} תהיה 46? בחרו את התרגיל הנכון.',['{{5 + 3 × (6 − 2)}}','{{(5 + 3) × 6 − 2}}','{{(5 + 3 × 6) − 2}}','{{5 + (3 × 6) − 2}}'],1,'כדי לקבל תוצאה גדולה, החיבור צריך להתבצע לפני הכפל. נסו לחשב כל אפשרות.','בתרגיל {{(5 + 3) × 6 − 2}} קודם הסוגריים: {{5 + 3 = 8}}, אחר כך {{8 × 6 = 48}}, ובסוף {{48 − 2 = 46}}. באפשרות {{5 + 3 × (6 − 2)}} מתקבל 17, ובשתי האפשרויות האחרות מתקבל 21.'),
+ NUM('בשכבת ה׳ יש 4 כיתות, ובכל כיתה 28 תלמידים. כל השכבה יוצאת לטיול באוטובוסים, ובכל אוטובוס 40 מקומות ישיבה. כמה אוטובוסים צריך להזמין לפחות?',3,'חשבו כמה תלמידים יש בשכבה, ואחר כך בדקו מה קורה עם התלמידים שנשארים אחרי שממלאים אוטובוסים שלמים.','{{4 × 28 = 112}} תלמידים. {{112 : 40 = 2}} ושארית 32. שני אוטובוסים לא מספיקים, כי 32 תלמידים נשארים בלי מקום, ולכן צריך שלושה אוטובוסים.')
+]},
+{id:'line',title:'חשבון: מספרים טבעיים ושברים על ישר המספרים',qs:[
+ MC('איזה מספר מסומן בחץ על ישר המספרים?',['{{4,700}}','{{4,070}}','{{4,570}}','{{4,750}}'],0,'בין שני סימנים סמוכים יש הפרש קבוע. מצאו אותו לפי המספרים שכתובים, ואז ספרו מהמספר 4,500.','בין כל שני סימנים סמוכים יש 100. מהמספר {{4,500}} עוברים שני סימנים עד החץ, ולכן החץ מסמן את {{4,700}}.',NL1),
+ MC('איזה שבר מסומן בחץ על ישר המספרים?',['[[3/8]]','[[5/3]]','[[5/8]]','[[4/5]]'],2,'ספרו לכמה חלקים שווים חולק הקטע בין המספר 0 למספר 1, ואחר כך ספרו כמה חלקים עברתם עד החץ.','הקטע חולק לשמונה חלקים שווים, והחץ נמצא אחרי חמישה חלקים, ולכן הוא מסמן את [[5/8]].',NL2),
+ MC('איזה מספר מסומן בחץ על ישר המספרים?',['[[2 1/4]]','[[2 3/4]]','[[3 1/4]]','[[11/3]]'],1,'כל שלם חולק לארבעה רבעים. ספרו רבעים מהמספר 2 ועד החץ.','כל שלם חולק לארבעה רבעים. החץ נמצא אחרי שלושה רבעים מהמספר 2, ולכן הוא מסמן את [[2 3/4]].',NL3),
+ MC('איזה מהשברים הבאים נמצא בין המספר 3 למספר 4 על ישר המספרים?',['[[5/2]]','[[9/2]]','[[3/4]]','[[7/2]]'],3,'כתבו כל שבר כמספר מעורב ובדקו מהו החלק השלם שלו.','[[7/2]] הוא [[3 1/2]], ולכן הוא נמצא בין 3 לבין 4. [[5/2]] הוא [[2 1/2]], [[9/2]] הוא [[4 1/2]], והשבר [[3/4]] קטן מהשלם 1.'),
+ MC('איזה מהשברים הבאים נמצא הכי קרוב למספר 2 על ישר המספרים?',['[[7/4]]','[[13/6]]','[[5/2]]','[[3/2]]'],1,'כתבו כל שבר כמספר מעורב ובדקו כמה הוא רחוק מהמספר 2.','[[13/6]] הוא [[2 1/6]], והוא רחוק מהמספר 2 בשישית אחת. [[7/4]] הוא [[1 3/4]] ורחוק רבע. השברים [[5/2]] וגם [[3/2]] רחוקים חצי שלם.')
+]},
+{id:'est',title:'חשבון: שאלות אומדן',qs:[
+ MC('אמדו את המכפלה: {{4,987 × 6}}',['{{3,000}}','{{30,000}}','{{300,000}}','{{24,000}}'],1,'עגלו את המספר 4,987 לאלף הקרוב, ואז הכפילו בשש.','המספר {{4,987}} קרוב למספר {{5,000}}. {{5,000 × 6 = 30,000}}.'),
+ MC('אמדו את המנה: {{7,812 : 9}}',['{{90}}','{{900}}','{{9,000}}','{{9}}'],1,'מצאו מספר קרוב למספר 7,812 שקל לחלק בתשע, למשל {{8,100}}.','המספר {{7,812}} קרוב למספר {{8,100}}, שקל לחלק אותו בתשע: {{8,100 : 9 = 900}}.'),
+ MC('בתחנת רכבת עוברים בכל יום 2,985 נוסעים. בערך כמה נוסעים עוברים בתחנה במשך שבוע שלם?',['בערך {{2,100}}','בערך {{21,000}}','בערך {{210,000}}','בערך {{14,000}}'],1,'עגלו את מספר הנוסעים ליום, ושימו לב כמה ימים יש בשבוע.','המספר {{2,985}} קרוב למספר {{3,000}}. בשבוע יש שבעה ימים: {{3,000 × 7 = 21,000}}.'),
+ MC('מחירי ארבעה מוצרים בשקלים הם {{19, 32, 48, 71}} בהתאמה. לדינה יש 150 שקלים. האם הכסף מספיק לקניית כל המוצרים? בחרו את התשובה שמבוססת על אומדן נכון.',['מספיקים, כי הסכום הוא בערך 120 שקלים','לא מספיקים, כי הסכום הוא בערך 170 שקלים','לא מספיקים, כי הסכום הוא בערך 300 שקלים','מספיקים, כי הסכום הוא בערך 140 שקלים'],1,'עגלו כל מחיר לעשרת הקרובה וחברו.','מעגלים לעשרות: {{20 + 30 + 50 + 70 = 170}}. הסכום המשוער גדול מהסכום שיש לדינה, ולכן הכסף לא מספיק. הסכום המדויק הוא {{19 + 32 + 48 + 71 = 170}}.'),
+ MC('איזו מהמכפלות הבאות קרובה ביותר למספר 4,000? בדקו בעזרת אומדן.',['{{19 × 79}}','{{41 × 52}}','{{39 × 98}}','{{62 × 83}}'],2,'עגלו כל מספר לעשרות הקרובות וחשבו כל מכפלה בקירוב.','המכפלה {{39 × 98}} קרובה למכפלה {{40 × 100 = 4,000}}. האחרות רחוקות יותר: בערך 1,600, בערך 2,000 ובערך 4,800.')
+]},
+{id:'div',title:'חשבון: סימני התחלקות',qs:[
+ MC('מספר בן ארבע ספרות מתחלק במספר 10. איזה משפט נכון עליו בהכרח?',['הוא מתחלק במספר 100','הוא מתחלק גם במספר 2 וגם במספר 5','הוא מספר אי זוגי','הספרה האחרונה שלו היא 5'],1,'חשבו מהי הספרה האחרונה של מספר שמתחלק במספר 10.','כל מספר שמתחלק במספר 10 מסתיים בספרה 0. ספרה אחרונה 0 היא זוגית, ולכן המספר מתחלק במספר 2, והוא מתחלק גם במספר 5. הוא לא בהכרח מתחלק במספר 100, למשל {{1,230}}.'),
+ NUM('כמה מספרים בין 20 לבין 40, כולל שניהם, מתחלקים במספר 5?',5,'כתבו את כל הכפולות של 5 שנמצאות בטווח הזה.','הכפולות של 5 בטווח הזה הן {{20, 25, 30, 35, 40}}, כלומר 5 מספרים.'),
+ MC('איזו ספרה צריך לכתוב במקום הריבוע כדי שהמספר {{4,57□}} יתחלק במספר 5 אבל לא יתחלק במספר 10?',['{{0}}','{{5}}','{{2}}','{{7}}'],1,'מספר שמתחלק במספר 5 מסתיים בספרה 0 או בספרה 5. איזו מהן אינה מתאימה למספר 10?','כדי להתחלק במספר 5 הספרה צריכה להיות 0 או 5. אם היא 0, המספר מתחלק גם במספר 10. לכן הספרה היא 5.'),
+ NUM('כמה מספרים דו ספרתיים מתחלקים גם במספר 2 וגם במספר 5?',9,'מספר שמתחלק בשני המספרים האלה מסתיים בספרה 0. כתבו את המספרים הדו ספרתיים שמסתיימים בספרה 0.','מספר שמתחלק גם במספר 2 וגם במספר 5 מסתיים בספרה 0. המספרים הדו ספרתיים כאלה הם {{10, 20, 30, 40, 50, 60, 70, 80, 90}}, כלומר 9 מספרים.'),
+ MC('למיכל יש 135 מדבקות. היא רוצה לחלק את כולן שווה בשווה בין חברותיה, בלי שאריות. בין כמה חברות אפשר לחלק?',['בין 2 חברות','בין 4 חברות','בין 5 חברות','בין 10 חברות'],2,'בדקו לכל אפשרות אם 135 מתחלק במספר החברות. הספרה האחרונה של 135 תעזור לכם.','הספרה האחרונה של {{135}} היא 5, ולכן הוא מתחלק במספר 5: {{135 : 5 = 27}}. המספר אי זוגי, ולכן הוא לא מתחלק במספר 2, במספר 4 או במספר 10.')
+]},
+{id:'rep',title:'חשבון: ייצוג שברים במילים ובציורים',qs:[
+ SHADE('צבעו [[5/12]] מהעיגול. לחצו על החלקים שרוצים לצבוע.','circle',12,5,'המכנה הוא מספר החלקים השווים בעיגול, והמונה הוא מספר החלקים שצובעים.','העיגול חולק לשנים עשר חלקים שווים, וצובעים חמישה מהם.'),
+ SHADE('צבעו [[3/4]] מהמלבן. שימו לב שהמלבן חולק לשמונה חלקים שווים.','rect',8,6,'מצאו שבר שווה לשבר [[3/4]] שהמכנה שלו הוא שמונה.','כשמכפילים את המונה ואת המכנה בשניים מקבלים {{[[3/4]] = [[6/8]]}}, ולכן צובעים שישה חלקים מתוך שמונה.'),
+ MC('בכיתה יש 18 תלמידים, ושבעה מהם הם בנים. איזה שבר מתאר את חלק הבנות בכיתה?',['[[7/18]]','[[11/7]]','[[11/18]]','[[7/11]]'],2,'קודם מצאו כמה בנות יש בכיתה.','בכיתה יש {{18 − 7 = 11}} בנות מתוך 18 תלמידים, ולכן חלק הבנות הוא [[11/18]].'),
+ MC('איזה שבר שווה לחלק העיגולים הצבוע בציור? שימו לב שאפשר לצמצם.',['[[3/5]]','[[2/5]]','[[6/9]]','[[1/3]]'],1,'כתבו את השבר שמתאר את הציור, ואחר כך צמצמו אותו.','בציור 6 עיגולים צבועים מתוך 15, כלומר [[6/15]]. מחלקים את המונה ואת המכנה בשלוש ומקבלים [[2/5]].',dots(15,6,5)),
+ MC('איזה ציור מתאר את השבר [[3/5]]? שימו לב לגודל החלקים.',['ציור 1','ציור 2','ציור 3','ציור 4'],0,'בשבר שמכנהו חמש כל החלקים צריכים להיות שווים בגודלם, וצריכים להיות חמישה חלקים.','בציור 1 המלבן חולק לחמישה חלקים שווים ושלושה מהם צבועים. בציור 2 צבועים רק שני חלקים, בציור 3 המלבן חולק לשמונה חלקים, ובציור 4 החלקים אינם שווים בגודלם.',barsLab([{w:[1,1,1,1,1],f:3},{w:[1,1,1,1,1],f:2},{w:[1,1,1,1,1,1,1,1],f:3},{w:[2,1,1,1,3],f:3}]))
+]},
+{id:'add',title:'חשבון: חיבור וחיסור שברים עם מכנים זהים',qs:[
+ FRAC('חשבו וכתבו את התוצאה כשבר: {{[[7/12]] + [[11/12]]}}',18,12,'מחברים את המונים והמכנה נשאר זהה. התוצאה יכולה להיות גדולה מהשלם.','{{[[7/12]] + [[11/12]] = [[18/12]]}}. אפשר גם לצמצם ולקבל {{[[3/2]]}}, כלומר [[1 1/2]].'),
+ FRAC('חשבו וכתבו את התוצאה כשבר: {{[[15/8]] − [[9/8]]}}',6,8,'מחסרים את המונים והמכנה נשאר זהה.','{{[[15/8]] − [[9/8]] = [[6/8]]}}. אפשר גם לצמצם ולקבל {{[[3/4]]}}.'),
+ MIX('חשבו וכתבו כמספר מעורב: {{[[5/6]] + [[4/6]] + [[5/6]]}}',2,2,6,'חברו את שלושת המונים, ואחר כך הוציאו שלמים מהשבר שקיבלתם.','{{[[5/6]] + [[4/6]] + [[5/6]] = [[14/6]]}}. בכל שש שישיות יש שלם, ולכן {{14 : 6 = 2}} ושארית 2. התוצאה היא [[2 2/6]], או בצמצום [[2 1/3]].'),
+ FRAC('רותי הכינה סלט. היא הוסיפה עגבניות במשקל [[3/8]] קילוגרם, מלפפונים במשקל [[5/8]] קילוגרם ובצל במשקל [[2/8]] קילוגרם. אחר כך הוציאה מהסלט [[4/8]] קילוגרם. כמה קילוגרמים נשארו בסלט? כתבו כשבר.',6,8,'קודם חברו את שלושת המרכיבים, ואחר כך הפחיתו את מה שהוצא.','לסלט נכנסו {{[[3/8]] + [[5/8]] + [[2/8]] = [[10/8]]}} קילוגרם. אחרי שהוצאו [[4/8]] נשארו {{[[10/8]] − [[4/8]] = [[6/8]]}} קילוגרם.'),
+ MC('איזה מהתרגילים הבאים התוצאה שלו שווה בדיוק לשלם אחד?',['{{[[7/9]] + [[1/9]]}}','{{[[7/9]] + [[2/9]]}}','{{[[11/9]] − [[3/9]]}}','{{[[5/9]] + [[5/9]]}}'],1,'שלם אחד כשבר שהמכנה שלו הוא 9 הוא [[9/9]].','רק בתרגיל {{[[7/9]] + [[2/9]] = [[9/9]]}} מתקבל שלם אחד. בשאר התרגילים מתקבלים [[8/9]] או [[10/9]].')
+]},
+{id:'mixed',title:'חשבון: מספר מעורב ושבר גדול מהשלם',qs:[
+ MC('איזה מהמספרים הבאים הוא הגדול ביותר?',['[[17/5]]','[[3 1/2]]','[[10/3]]','[[13/4]]'],1,'כתבו כל מספר כמספר מעורב. השוו קודם את החלק השלם ואחר כך את השבר.','[[17/5]] הוא [[3 2/5]], [[10/3]] הוא [[3 1/3]], ו[[13/4]] הוא [[3 1/4]]. בכולם החלק השלם הוא 3, ולכן משווים את השברים. מחצית היא הגדולה ביותר ביניהם, ולכן [[3 1/2]] הוא הגדול ביותר.'),
+ MC('כתבו את השבר [[23/6]] כמספר מעורב.',['[[3 1/6]]','[[3 5/6]]','[[4 5/6]]','[[2 5/6]]'],1,'בדקו כמה פעמים 6 נכנס במספר 23, ומה השארית.','{{23 : 6 = 3}} ושארית 5, ולכן {{[[23/6]] = [[3 5/6]]}}.'),
+ MC('כתבו את המספר המעורב [[5 3/7]] כשבר.',['[[53/7]]','[[15/7]]','[[38/7]]','[[35/7]]'],2,'חשבו כמה שביעיות יש בחמישה שלמים, והוסיפו את השביעיות הנוספות.','בחמישה שלמים יש {{5 × 7 = 35}} שביעיות, ועוד 3 שביעיות: {{35 + 3 = 38}}. לכן המספר הוא [[38/7]].'),
+ MC('איזה שבר מתאר את כל החלק הצבוע בציור? כל צורה היא שלם אחד.',['[[13/6]]','[[19/24]]','[[19/6]]','[[3 1/19]]'],2,'ספרו את כל החלקים הצבועים. כל חלק הוא שישית.','שלוש צורות צבועות לגמרי, וכל אחת שווה ל[[6/6]], ובצורה הרביעית צבועה שישית אחת: {{6 + 6 + 6 + 1 = 19}} שישיות, כלומר [[19/6]].',bars([{n:6,f:6},{n:6,f:6},{n:6,f:6},{n:6,f:1}],150,40,16,2)),
+ MIX('כל חפיסת שוקולד מחולקת לשתים עשרה קוביות שוות. ילדי הכיתה אכלו 50 קוביות. כמה חפיסות אכלו הילדים? כתבו כמספר מעורב.',4,2,12,'כל שתים עשרה קוביות הן חפיסה שלמה. חשבו כמה חפיסות שלמות יש בחמישים קוביות.','{{50 : 12 = 4}} ושארית 2. הילדים אכלו [[4 2/12]] חפיסות, או בצמצום [[4 1/6]].')
+]},
+{id:'mul',title:'חשבון: כפל שבר במספר שלם',qs:[
+ FRAC('חשבו וכתבו את התוצאה כשבר: {{[[7/9]] × 6}}',42,9,'מכפילים את המונה במספר השלם והמכנה נשאר זהה.','{{[[7/9]] × 6 = [[42/9]]}}. אפשר לצמצם ולקבל {{[[14/3]]}}.'),
+ MIX('חשבו וכתבו את התוצאה כמספר מעורב: {{[[5/6]] × 4}}',3,2,6,'כפלו את המונה בארבע, ואחר כך הוציאו שלמים מהשבר.','{{[[5/6]] × 4 = [[20/6]]}}. {{20 : 6 = 3}} ושארית 2, ולכן התוצאה היא [[3 2/6]], או בצמצום [[3 1/3]].'),
+ FRAC('הנחתום השתמש בתשעה שקים, ובכל שק היה [[3/4]] קילוגרם קמח. כמה קילוגרמים של קמח השתמש בסך הכול? כתבו כשבר.',27,4,'חשבו את הכפל {{[[3/4]] × 9}}.','בתשעה שקים: {{[[3/4]] × 9 = [[27/4]]}} קילוגרם, כלומר [[6 3/4]] קילוגרם.'),
+ MC('באיזה תרגיל התוצאה היא הגדולה ביותר?',['{{[[2/3]] × 6}}','{{[[3/4]] × 5}}','{{[[5/8]] × 7}}','{{[[1/2]] × 9}}'],3,'חשבו כל תרגיל וכתבו את התוצאה כמספר מעורב כדי להשוות.','התוצאות: {{[[2/3]] × 6 = [[12/3]] = 4}}, {{[[3/4]] × 5 = [[15/4]] = [[3 3/4]]}}, {{[[5/8]] × 7 = [[35/8]] = [[4 3/8]]}}, {{[[1/2]] × 9 = [[9/2]] = [[4 1/2]]}}. הגדולה ביותר היא [[4 1/2]].'),
+ FRAC('בתחילת היום היו בחנות 4 ליטרים של ריבה. במהלך היום נמכרו ארבע צנצנות בבוקר ושלוש צנצנות אחר הצהריים, ובכל צנצנת [[3/8]] ליטר. כמה ליטרים של ריבה נשארו בסוף היום? כתבו כשבר.',11,8,'חשבו קודם כמה צנצנות נמכרו בסך הכול, ואחר כך כמה ליטרים. את 4 הליטרים כתבו כשבר שהמכנה שלו הוא 8.','נמכרו {{4 + 3 = 7}} צנצנות. {{[[3/8]] × 7 = [[21/8]]}} ליטרים. 4 ליטרים הם [[32/8]], ולכן נשארו {{[[32/8]] − [[21/8]] = [[11/8]]}} ליטרים.')
+]},
+{id:'chart',title:'חשבון: קריאת תרשים',qs:[
+ NUM('כמה נקודות יותר צברה קבוצת הדובים מקבוצת הזאבים?',45,'קראו את גובה שתי העמודות. שימו לב שהעמודה של הזאבים נמצאת באמצע בין שני קווים.','לדובים 60 נקודות ולזאבים 15 נקודות. {{60 − 15 = 45}}.',CHART),
+ MC('איזו קבוצה צברה בדיוק חצי מהנקודות של קבוצת הדובים?',['נמרים','אריות','זאבים','נשרים'],1,'מצאו קודם כמה נקודות יש לדובים, ואז חשבו את החצי.','לדובים 60 נקודות, וחצי מהן הוא {{60 : 2 = 30}}. לאריות יש בדיוק 30 נקודות.',CHART),
+ NUM('כמה נקודות צברו בסך הכול כל הקבוצות חוץ מקבוצת הדובים?',140,'קראו את ערכי ארבע העמודות האחרות וחברו אותם.','{{30 + 45 + 15 + 50 = 140}}.',CHART),
+ NUM('קבוצת הנשרים הכפילה את הנקודות שלה בסיבוב הגמר. כמה נקודות יש לה עכשיו?',100,'מצאו קודם את מספר הנקודות של הנשרים לפי התרשים, ואחר כך הכפילו בשניים.','לנשרים היו 50 נקודות. {{50 × 2 = 100}}.',CHART),
+ MC('איזה משפט נכון לפי התרשים?',['הדובים צברו פי ארבעה נקודות מהזאבים','האריות צברו חצי מנקודות הנשרים','סכום הנקודות של האריות והזאבים גדול מנקודות הנמרים','הנשרים צברו פחות נקודות מהנמרים'],0,'בדקו כל משפט לפי הערכים שבתרשים.','לדובים 60 נקודות ולזאבים 15 נקודות, ו{{15 × 4 = 60}}. במשפטים האחרים: לאריות 30 ולנשרים 50, סכום האריות והזאבים הוא 45 והוא שווה לנמרים, ולנשרים 50 לעומת 45 לנמרים.',CHART)
+]},
+{id:'g1',title:'גאומטריה: ישרים מקבילים ומאונכים, וצלעות במרובע',qs:[
+ NUM('במקבילית אבגד אורך צלע אב הוא 7 סנטימטרים, ואורך צלע בג הוא 4 סנטימטרים. מהו הסכום של אורכי הצלעות גד ודא, בסנטימטרים?',11,'במקבילית צלעות נגדיות שוות באורכן. מצאו איזו צלע נגדית לצלע אב ואיזו נגדית לצלע בג.','הצלע גד נגדית לצלע אב, ולכן אורכה 7 סנטימטרים. הצלע דא נגדית לצלע בג, ולכן אורכה 4 סנטימטרים. {{7 + 4 = 11}}.',PARA),
+ MC('בציור שלושה ישרים. איזה משפט נכון?',['ישר 1 מאונך לישר 2','ישר 3 מאונך לישר 1 ולישר 2','ישר 3 מקביל לישר 1','ישר 2 מקביל לישר 3'],1,'ישרים מקבילים לעולם אינם נפגשים, וישרים מאונכים נפגשים בזווית ישרה.','ישר 1 וישר 2 מקבילים זה לזה. ישר 3 חותך את שניהם בזווית ישרה, ולכן הוא מאונך לשניהם.',LINES)
+]},
+{id:'g2',title:'גאומטריה: משפחת המרובעים',qs:[
+ MC('כמה מהמרובעים בציור הם מקביליות?',['אחד','שניים','שלושה','ארבעה'],1,'במקבילית יש שני זוגות של צלעות נגדיות מקבילות. בדקו כל מרובע, ושימו לב גם למלבן.','מרובע 1 הוא מלבן, ומלבן הוא מקבילית מיוחדת. מרובע 2 הוא מקבילית. במרובע 3 אין צלעות נגדיות מקבילות, ובמרובע 4 יש רק זוג אחד של צלעות מקבילות. לכן יש שתי מקביליות.',QUADS2),
+ MC('במקבילית אחת הזוויות היא זווית ישרה. מה אפשר לומר על המרובע?',['הוא טרפז','הוא מלבן','הוא מרובע שאינו מקבילית','אין בו צלעות מקבילות'],1,'חשבו מה קורה לצלעות כשאחת הזוויות ישרה, והזכרו במה שמבדיל בין מלבן למקבילית רגילה.','מקבילית שיש בה זווית ישרה היא מלבן: כל הזוויות בה ישרות, וצלעותיה הנגדיות מקבילות.')
+]},
+{id:'g3',title:'גאומטריה: סוגי משולשים',qs:[
+ MC('איזה משולש הוא גם ישר זווית וגם שווה שוקיים? הקווים הקטנים על הצלעות מסמנים צלעות שוות.',['משולש 1','משולש 2','משולש 3','משולש 4'],1,'חפשו משולש שיש בו זווית ישרה מסומנת, ושתי הצלעות הסמוכות לה מסומנות כשוות.','במשולש 2 יש זווית ישרה, ושתי הצלעות הסמוכות לה שוות. במשולש 1 יש זווית ישרה אבל אין צלעות שוות. במשולש 3 יש צלעות שוות אבל אין זווית ישרה.',TRIS2)
+]}
+];
+
+/* ---------- מצב ---------- */
+var quiz=document.getElementById('quiz'),all=[],round=0;
+var PRAISE=['כל הכבוד!','מצוין!','נכון מאוד!','יפה מאוד!','בדיוק כך!'];
+var TRY=['כמעט! הנה רמז שיעזור:','אפשר לנסות שוב. הנה רמז:','זה לא רחוק. רמז קטן:'];
+var toastT;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2600);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function allQs(){var l=[];SECTIONS.forEach(function(s){s.qs.forEach(function(q){q.sec=s.id;q.secTitle=s.title;l.push(q);});});return l;}
+
+function start(list,mix){
+  round++;all=list;quiz.innerHTML='';document.getElementById('result').innerHTML='';
+  var n=0,last=null;
+  list.forEach(function(q){
+    q.s={att:0,done:false,res:null,pts:0};
+    if(q.t==='mc'){q.order=q.opts.map(function(_,i){return i;});if(mix)shuffle(q.order);}
+    if(q.sec!==last){quiz.appendChild(h('h2',null,esc(q.secTitle)));last=q.sec;}
+    addQ(q,++n);
+  });
+  upd();window.scrollTo(0,0);
+}
+
+function addQ(q,label){
+  var card=h('div','card');q.card=card;
+  card.appendChild(h('div','num',String(label)));
+  card.appendChild(h('div','q',fmt(q.q)));
+  if(q.fig&&q.t!=='shade'){card.appendChild(h('div','fig',q.fig));}
+  var body=h('div','body');card.appendChild(body);q.body=body;
+  if(q.t==='shade'){body.appendChild(h('div','fig',q.fig));}
+  if(q.t==='mc'){
+    q.order.forEach(function(oi){
+      var b=h('button','opt',fmt(q.opts[oi]));b.type='button';
+      b.onclick=function(){if(q.s.done||b.disabled)return;q.pick=oi;attempt(q,oi===q.a,b);};
+      body.appendChild(b);
+    });
+  }else if(q.t==='num'){
+    body.appendChild(h('div','row','<input class="txt" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="תשובה" placeholder="תשובה">'));
+  }else if(q.t==='frac'){
+    body.appendChild(h('div','row','<div class="fi"><input class="txt n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="מונה" placeholder="מונה"><b></b><input class="txt d" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="מכנה" placeholder="מכנה"></div>'));
+    body.appendChild(h('div','note','אפשר לכתוב כל שבר שווה ערך לתשובה.'));
+  }else if(q.t==='mix'){
+    body.appendChild(h('div','mi','<input class="txt w" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-label="מספר שלם" placeholder="שלם"><div class="fi"><input class="txt n" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="מונה" placeholder="מונה"><b></b><input class="txt d" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="מכנה" placeholder="מכנה"></div>'));
+  }else if(q.t==='shade'){
+    body.addEventListener('click',function(e){
+      var p=e.target.closest('.part');if(!p||q.s.done)return;p.classList.toggle('on');
+    });
+  }
+  if(q.t!=='mc'){
+    var btn=h('button','main alt chk','בדיקת התשובה');btn.type='button';
+    btn.onclick=function(){
+      if(q.s.done)return;
+      if(!answered(q)){card.querySelector('.foot').innerHTML='<span class="try">כדאי למלא את התשובה לפני הבדיקה.</span>';return;}
+      attempt(q,correct(q));
+    };
+    body.querySelectorAll('input').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')btn.click();});});
+    card.appendChild(btn);q.btn=btn;
+  }
+  card.appendChild(h('div','foot',''));
+  quiz.appendChild(card);
+}
+
+function val(q,sel){var e=q.body.querySelector(sel);var v=e?e.value.replace(/[,\s]/g,''):'';return /^\d+$/.test(v)?parseInt(v,10):null;}
+function answered(q){
+  if(q.t==='num')return val(q,'input')!==null;
+  if(q.t==='frac')return val(q,'.n')!==null&&val(q,'.d')!==null;
+  if(q.t==='mix')return val(q,'.w')!==null&&val(q,'.n')!==null&&val(q,'.d')!==null;
+  if(q.t==='shade')return q.body.querySelectorAll('.part.on').length>0;
+  return true;
+}
+function correct(q){
+  if(q.t==='num')return val(q,'input')===q.a;
+  if(q.t==='frac'){var n=val(q,'.n'),d=val(q,'.d');return d>0&&n*q.d===q.n*d;}
+  if(q.t==='mix'){var w=val(q,'.w'),n2=val(q,'.n'),d2=val(q,'.d');return d2>0&&w===q.w&&n2<d2&&n2*q.d===q.n*d2;}
+  if(q.t==='shade')return q.body.querySelectorAll('.part.on').length===q.target;
+  return false;
+}
+function answerText(q){
+  if(q.t==='num')return 'התשובה הנכונה: '+fmt('{{'+q.a.toLocaleString('en-US')+'}}')+'. ';
+  if(q.t==='frac')return 'התשובה הנכונה: '+fmt('[['+q.n+'/'+q.d+']]')+'. ';
+  if(q.t==='mix')return 'התשובה הנכונה: '+fmt('[['+q.w+' '+q.n+'/'+q.d+']]')+'. ';
+  if(q.t==='shade')return 'צריך לצבוע '+q.target+' חלקים מתוך '+q.n+'. ';
+  return 'התשובה הנכונה מסומנת בירוק. ';
+}
+
+function attempt(q,ok,btn){
+  var s=q.s,foot=q.card.querySelector('.foot');
+  s.att++;
+  if(q.t==='mc'){
+    if(ok)btn.classList.add('ok');else{btn.classList.add('miss');btn.disabled=true;}
+  }
+  if(ok){
+    s.done=true;s.res=s.att===1?'first':'second';s.pts=s.att===1?2:1;
+    foot.innerHTML='<span class="good">'+(s.att===1?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'נכון! ההתמדה השתלמה.')+'</span><div class="why">'+fmt(q.why)+'</div>';
+    q.card.classList.add('win');
+    var p=h('div','plus','+'+s.pts+' ⭐');q.card.appendChild(p);setTimeout(function(){p.remove();},1100);
+  }else if(s.att===1){
+    foot.innerHTML='<span class="try">'+TRY[Math.floor(Math.random()*TRY.length)]+'</span><div class="why">'+fmt(q.hint)+'</div><div class="why">אפשר לנסות שוב.</div>';
+  }else{
+    s.done=true;s.res='fail';s.pts=0;
+    foot.innerHTML='<span class="try">לא נורא, כך לומדים. הנה הפתרון:</span><div class="why">'+answerText(q)+fmt(q.why)+'</div>';
+    if(q.t==='mc'){var all2=q.body.children;for(var i=0;i<all2.length;i++){if(q.order[i]===q.a)all2[i].classList.add('reveal');}}
+  }
+  if(s.done){
+    q.card.classList.add('locked');
+    if(q.btn)q.btn.style.display='none';
+    if(q.t==='mc')[].forEach.call(q.body.children,function(b){b.disabled=true;});
+    q.body.querySelectorAll('input').forEach(function(i){i.disabled=true;i.classList.add(ok?'field-ok':'field-bad');});
+    if(q.t==='shade'&&s.res==='fail'){q.body.querySelectorAll('.part').forEach(function(p,k){p.classList.toggle('on',k<q.target);});}
+  }
+  upd();
+}
+
+function upd(){
+  var total=all.length,done=0,pts=0;
+  all.forEach(function(q){if(q.s.done)done++;pts+=q.s.pts;});
+  document.getElementById('ptxt').textContent='סיימת '+done+' מתוך '+total+' שאלות';
+  document.getElementById('pstars').textContent='⭐ '+pts;
+  document.getElementById('barfill').style.width=(total?done/total*100:0)+'%';
+  /* תג סיום פרק */
+  var secs={};all.forEach(function(q){(secs[q.sec]=secs[q.sec]||[]).push(q);});
+  Object.keys(secs).forEach(function(k){
+    var l=secs[k];
+    if(l.every(function(q){return q.s.done;})&&!l[0].badge){
+      l[0].badge=true;
+      var f=l.filter(function(q){return q.s.res==='first';}).length;
+      var b=h('div','sec-badge','🏅 סיימת את הפרק! בניסיון ראשון: '+f+' מתוך '+l.length+'.');
+      var last=l[l.length-1].card;last.parentNode.insertBefore(b,last.nextSibling);
+    }
+  });
+  if(done>0&&done<total&&done%10===0&&!all[done-1].milestone){all[done-1].milestone=true;toast('עשר שאלות נוספות מאחורייך! יש לך '+pts+' כוכבים.');}
+  if(done===total&&total>0)summary();else document.getElementById('result').innerHTML='';
+}
+
+function summary(){
+  var total=all.length,c={first:0,second:0,fail:0},pts=0,per={};
+  all.forEach(function(q){c[q.s.res]++;pts+=q.s.pts;var p=per[q.sec]||(per[q.sec]={t:q.secTitle,n:0,f:0});p.n++;if(q.s.res==='first')p.f++;});
+  var keys=Object.keys(per),best=keys[0],weak=[];
+  keys.forEach(function(k){if(per[k].f/per[k].n>per[best].f/per[best].n)best=k;if(per[k].f/per[k].n<=0.4)weak.push(k);});
+  var hard=all.filter(function(q){return q.s.res!=='first';});
+  var rows=keys.map(function(k){return '<tr><td>'+esc(per[k].t)+'</td><td>בניסיון ראשון: '+per[k].f+' מתוך '+per[k].n+'</td></tr>';}).join('');
+  var r=document.getElementById('result');
+  r.innerHTML='<div class="result"><div>סיכום</div><div class="big">'+c.first+' מתוך '+total+'</div><p>תשובות נכונות בניסיון הראשון. בניסיון שני: '+c.second+'. שאלות שהוצג להן פתרון: '+c.fail+'.</p>'+
+    '<p><b>⭐ '+pts+'</b> כוכבים מתוך '+(total*2)+'.</p>'+
+    '<p>הפרק החזק שלך: <b>'+esc(per[best].t)+'</b>.</p>'+
+    (weak.length?'<p>כדאי עוד סבב קצר על: '+weak.map(function(k){return esc(per[k].t);}).join(' | ')+'.</p>':'<p>כל הפרקים נראים יציבים. כל הכבוד!</p>')+
+    '<table>'+rows+'</table>'+
+    '<p>רוצה עוד סבב? כל סבב חוזר מחזק את מה שנלמד.</p>'+
+    '<div class="btns">'+(hard.length?'<button class="main" id="again1">סבב חיזוק על '+hard.length+' שאלות</button>':'')+'<button class="main alt" id="again2">סבב מלא מחדש</button></div></div>';
+  var a1=document.getElementById('again1');if(a1)a1.onclick=function(){start(hard,true);};
+  document.getElementById('again2').onclick=function(){start(allQs(),true);};
+  setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'start'});},400);
+}
+
+start(allQs(),false);
+</script>
+</body>
+</html>
