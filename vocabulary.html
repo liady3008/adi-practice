@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--peach:#f9bbae;--pink:#f77eac;--blush:#fcd2ec;--lav:#eeddf2;--plum:#9e53b9;--ink:#3a1d4a;--ok:#3fb08f;--okbg:#d6f2e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Rubik,-apple-system,system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#fde8e1 0%,var(--blush) 48%,var(--lav) 100%);background-attachment:fixed;overflow:hidden}
+#app{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:4px 16px 36px}
+.foot{flex:none;padding-top:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:18px;padding:0 24px;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,#e8548f,var(--plum));box-shadow:0 8px 20px #9e53b94d;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 2px var(--lav)}
+.btn[hidden]{display:none}
+.card{background:#fffffff0;border-radius:28px;padding:22px 18px;box-shadow:0 10px 30px #9e53b926}
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:4px 0 10px}
+.x{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#ffffffb0;font-size:18px;color:var(--plum)}
+.seg{display:flex;gap:4px;flex:1}
+.seg i{flex:1;height:8px;border-radius:6px;background:#ffffffaa}
+.seg i.on{background:linear-gradient(90deg,var(--pink),var(--plum))}
+.seg i.cur{background:#fff;box-shadow:0 0 0 2px var(--pink)}
+.streak{flex:none;min-width:48px;text-align:center;font-weight:700;color:var(--plum);font-size:15px}
+.en{direction:ltr;unicode-bidi:isolate}
+.lbl{font-size:15px;font-weight:700;color:var(--plum);text-align:center;margin:0 0 14px}
+.word{font-size:42px;font-weight:700;direction:ltr;text-align:center;line-height:1.15;margin:6px 0}
+.heword{font-size:38px;font-weight:700;text-align:center;line-height:1.2;margin:6px 0}
+.big{font-size:84px;text-align:center;line-height:1.1;margin:0 0 6px}
+.pic{display:block;max-width:180px;max-height:150px;margin:0 auto 8px;border-radius:18px}
+.spk{display:block;margin:6px auto 4px;width:72px;height:72px;border-radius:50%;border:0;font-size:30px;background:linear-gradient(135deg,var(--blush),var(--lav));box-shadow:0 6px 16px #9e53b933}
+.spk.sm{width:48px;height:48px;font-size:20px}
+.sent{direction:ltr;text-align:center;font-size:22px;line-height:1.5;margin:8px 0 4px}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--pink);color:var(--ok);font-weight:700}
+.blank.on{border-bottom-style:solid;border-color:var(--ok)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{min-height:64px;border-radius:18px;border:2px solid var(--lav);background:#fff;font-weight:600;font-size:20px;padding:8px 6px;transition:all .15s}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:#fde0d9;border-color:var(--peach);opacity:.6}
+.opt[disabled]{cursor:default}
+.msg{min-height:30px;margin-top:14px;font-weight:700;font-size:18px;text-align:center}
+.msg.good{color:#1f8a68}.msg.try{color:#b0467d}
+.hint{min-height:20px;font-size:15px;text-align:center;color:#7a5a9c}
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr;margin:14px 0}
+.slot{width:44px;height:54px;border-radius:14px;border:2px dashed var(--pink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}
+.slot.f{border-style:solid;border-color:var(--plum)}
+.slot.ok{background:var(--okbg);border-color:var(--ok)}
+.slot.gap{width:18px;border:0;background:none}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:ltr;margin-top:6px}
+.tile{width:52px;height:58px;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 var(--lav);font-size:26px;font-weight:700;color:var(--ink)}
+.tile[disabled]{opacity:.25}
+.mini{display:block;margin:14px auto 0;border:0;background:none;color:var(--plum);font-weight:700;font-size:15px}
+.mt{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 64px;direction:ltr;margin-top:6px}
+.mt .col{display:flex;flex-direction:column;gap:12px}
+.mt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mc{min-height:56px;border-radius:16px;border:2px solid var(--lav);background:#fff;font-size:18px;font-weight:600;padding:6px 8px;touch-action:none;-webkit-user-select:none;user-select:none}
+.mc.he{direction:rtl;touch-action:manipulation}
+.mc.sel{border-color:var(--plum);background:var(--blush)}
+.mc.locked{background:var(--okbg);border-color:var(--ok)}
+.mc.shake{animation:shake .35s;border-color:var(--peach)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pulse{animation:pulse .5s}
+@keyframes pulse{40%{transform:scale(1.04)}}
+.hero{text-align:center;padding:14px 0 6px}
+.logo{font-size:40px;font-weight:700;direction:ltr;background:linear-gradient(90deg,#e8548f,var(--plum));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.sub{font-size:16px;margin:2px 0 0;color:#7a5a9c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{background:#ffffffd0;border-radius:18px;padding:12px 4px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--plum)}
+.stat span{font-size:13px;font-weight:500}
+.pill{display:inline-block;background:#ffffffd0;border-radius:999px;padding:6px 14px;font-weight:700;margin:0 3px}
+details{background:#ffffffd0;border-radius:18px;padding:4px 14px;margin-top:14px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--plum);cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--lav);font-size:17px}
+.row .en{font-weight:700;min-width:96px}
+.row .he{flex:1}
+.row .dots{display:flex;gap:3px;direction:ltr}
+.row .dots i{width:8px;height:8px;border-radius:50%;background:var(--lav)}
+.row .dots i.on{background:var(--plum)}
+.stars{font-size:48px;text-align:center;letter-spacing:6px;margin:4px 0}
+.h1{font-size:26px;font-weight:700;text-align:center;margin:4px 0 8px}
+.p{font-size:17px;text-align:center;margin:6px 0;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chip{background:var(--lav);border-radius:999px;padding:5px 12px;font-weight:700;direction:ltr}
+.empty{text-align:center;font-size:18px;line-height:1.6;padding:30px 10px}
+.ex{direction:ltr;text-align:center;font-size:19px;margin:10px 0 0;color:#6b4a86}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="vocab-words.js"></script>
+<script>
+/* ===== נתונים ===== */
+var WORDS=(window.VOCAB_WORDS||[]).filter(function(w){return w&&w.en&&w.he});
+var byId={};
+function slug(s){return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-')}
+WORDS.forEach(function(w){w.id=w.id||slug(w.en);byId[w.id]=w});
+var N=WORDS.length;
+/* כללים: נלמדה אחרי LEARN תשובות נכונות; פורשת אחרי RETIRE תשובות נכונות בסך הכול.
+   אחרי טעות אין איפוס: היעד עולה ל־max(היעד, נכונות עד הטעות + AFTER_ERR). */
+var LEARN=3,RETIRE=6,AFTER_ERR=3,ROUND=10,QUOTA_ACTIVE=7;
+var KEY='adi-vocab-v1';
+var S={words:{},stars:0,rounds:0,lastAcc:null};
+try{var r0=JSON.parse(localStorage.getItem(KEY)||'null');if(r0&&r0.words)S=r0}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function P(id){return S.words[id]||(S.words[id]={c:0,e:0,need:RETIRE,seen:0,last:0})}
+function retired(p){return p.c>=p.need}
+function weak(p){return p.ec!=null&&p.c<p.ec+AFTER_ERR}
+
+/* ===== עזרים ===== */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+var $=function(id){return document.getElementById(id)};
+var app=$('app');
+function bdi(s){return '<bdi dir="ltr">'+esc(s)+'</bdi>'}
+
+/* ===== קול ===== */
+var VOICE=null;
+function pickVoice(){try{var vs=speechSynthesis.getVoices();
+  VOICE=vs.find(function(v){return /en[-_]US/i.test(v.lang)&&/samantha|ava|allison|nicky|zoe/i.test(v.name)})||vs.find(function(v){return /en[-_]US/i.test(v.lang)})||vs.find(function(v){return /^en/i.test(v.lang)})||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,rate){try{speechSynthesis.cancel();setTimeout(function(){var u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=rate||.8;speechSynthesis.speak(u)},60)}catch(e){}}
+var AC=null;
+function tone(notes){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  notes.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+var chime=function(){tone([784,1047])},fanfare=function(){tone([523,659,784,1047])};
+
+/* ===== מסך ראשי ===== */
+function stats(){var n=0,l=0,d=0;WORDS.forEach(function(w){var p=P(w.id);if(retired(p))d++;else if(p.c>=LEARN)l++;else n++});return{n:n,l:l,d:d}}
+function home(){
+  var h='<div class="scroll"><div class="hero"><div class="logo">Vocabulary</div><p class="sub">אוצר מילים באנגלית</p></div>';
+  if(!N){
+    h+='<div class="card empty">עדיין אין מילים בתרגול.<br>כשיתווספו מילים חדשות הן יופיעו כאן.</div></div>';app.innerHTML=h;return;
+  }
+  var st=stats();
+  h+='<div style="text-align:center;margin-top:8px"><span class="pill">⭐ '+S.stars+'</span><span class="pill">סבבים: '+S.rounds+'</span></div>';
+  h+='<div class="stats"><div class="stat"><b>'+st.n+'</b><span>חדשות</span></div><div class="stat"><b>'+st.l+'</b><span>בדרך לשליטה</span></div><div class="stat"><b>'+st.d+'</b><span>שולטת בהן</span></div></div>';
+  var rows=WORDS.slice().sort(function(a,b){return (b.added||'').localeCompare(a.added||'')}).map(function(w){
+    var p=P(w.id),dots='';for(var i=0;i<p.need;i++)dots+='<i class="'+(i<p.c?'on':'')+'"></i>';
+    return '<div class="row" data-say="'+esc(w.en)+'"><span class="en">'+esc(w.en)+'</span><span class="he">'+esc(w.he)+'</span><span class="dots">'+dots+'</span></div>'}).join('');
+  h+='<details><summary>המילים שלי ('+N+')</summary>'+rows+'</details></div>';
+  var anyActive=WORDS.some(function(w){return !retired(P(w.id))});
+  h+='<div class="foot">'+(anyActive?'<button class="btn" id="go">בואי נתחיל סבב</button>':'<div class="card p">שלטת בכל המילים עד עכשיו. כשיתווספו מילים חדשות נמשיך.</div>')+'</div>';
+  app.innerHTML=h;
+  if(anyActive)$('go').onclick=function(){tone([660]);startRound()};
+  Array.prototype.forEach.call(app.querySelectorAll('.row'),function(r){r.onclick=function(){speak(r.getAttribute('data-say'))}});
+}
+
+/* ===== בניית סבב ===== */
+var R=null;
+function hasPic(w){return !!(w.emoji||w.img)}
+function canSpell(w){return /^[A-Za-z]{2,10}$/.test(w.en)}
+function blankable(w){return !!(w.ex&&new RegExp('\\b'+w.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(w.ex))}
+var DIFF={pic:1,enHe:1,flash:1,listen:2,heEn:2,match:2,fill:3,spell:3};
+function typesFor(w){var t=[];
+  if(N>=2){t.push('enHe','heEn','listen');if(hasPic(w))t.push('pic');if(blankable(w))t.push('fill')}
+  if(canSpell(w))t.push('spell');
+  if(!t.length)t.push('flash');return t}
+function buildRound(){
+  var act=WORDS.filter(function(w){return !retired(P(w.id))});
+  var A=shuffle(act.filter(function(w){return P(w.id).c<LEARN})),B=shuffle(act.filter(function(w){return P(w.id).c>=LEARN}));
+  A.sort(function(x,y){return (y.added||'').localeCompare(x.added||'')||P(x.id).c-P(y.id).c});
+  B.sort(function(x,y){return (weak(P(y.id))?1:0)-(weak(P(x.id))?1:0)||P(x.id).last-P(y.id).last});
+  var nB=Math.min(B.length,ROUND-QUOTA_ACTIVE),nA=Math.min(A.length,ROUND-nB);nB=Math.min(B.length,ROUND-nA);
+  var picked=A.slice(0,nA).concat(B.slice(0,nB));
+  var occ=picked.length>=5?[shuffle(picked)]:[shuffle(picked),shuffle(picked)];
+  var used={},cnt={},items=[];
+  occ.forEach(function(list,oi){list.forEach(function(w){
+    var p=P(w.id),all=typesFor(w),u=used[w.id]||(used[w.id]=[]);
+    var c=all.filter(function(t){return u.indexOf(t)<0});if(!c.length)c=all;
+    if(p.c<LEARN){var e=c.filter(function(t){return DIFF[t]<=2});if(e.length)c=e}
+    var min=Math.min.apply(null,c.map(function(t){return cnt[t]||0}));
+    var t=pick(c.filter(function(x){return (cnt[x]||0)===min}));
+    u.push(t);cnt[t]=(cnt[t]||0)+1;items.push({type:t,id:w.id,oi:oi});
+  })});
+  /* שאלת חיבור בקווים: 3 עד 4 מילים שונות מהמעבר הראשון */
+  var first=items.filter(function(q){return q.oi===0});
+  if(first.length>=3){var k=Math.min(4,first.length),ch=shuffle(first).slice(0,k);
+    items=items.filter(function(q){return ch.indexOf(q)<0});
+    items.push({type:'match',ids:ch.map(function(q){return q.id}),oi:0});}
+  items=shuffle(items);items.sort(function(a,b){return DIFF[a.type]-DIFF[b.type]});
+  return items;
+}
+function startRound(){
+  R={qs:buildRound(),i:0,first:0,total:0,streak:0,newLearned:[],retired:[],introd:{}};
+  go();
+}
+
+/* ===== רישום תוצאות ===== */
+function good(id){var p=P(id);p.c++;p.last=Date.now();p.seen=1;
+  if(p.c===LEARN&&!p.lAt){p.lAt=Date.now();R.newLearned.push(id)}
+  if(p.c>=p.need&&!p.rAt){p.rAt=Date.now();R.retired.push(id)}
+  R.first++;R.streak++;save()}
+function bad(id){var p=P(id);p.e++;p.ec=p.c;p.need=Math.max(p.need,p.c+AFTER_ERR);p.last=Date.now();p.seen=1;R.streak=0;save()}
+
+/* ===== זרימה ===== */
+function topbar(){var s='';for(var i=0;i<R.qs.length;i++)s+='<i class="'+(i<R.i?'on':i===R.i?'cur':'')+'"></i>';
+  return '<div class="top"><button class="x" id="quit" aria-label="יציאה">✕</button><div class="seg">'+s+'</div><div class="streak">'+(R.streak>=2?'🔥 '+R.streak:'')+'</div></div>'}
+function bindTop(){var q=$('quit');if(q)q.onclick=function(){try{speechSynthesis.cancel()}catch(e){}home()}}
+function go(){
+  var q=R.qs[R.i];if(!q)return finish();
+  var ids=q.ids||[q.id];
+  var need=ids.filter(function(id){return !P(id).seen&&!R.introd[id]});
+  if(need.length){R.introd[need[0]]=1;return intro(need[0])}
+  render(q);
+}
+function intro(id){
+  var w=byId[id];
+  var pic=w.img?'<img class="pic" src="'+esc(w.img)+'" alt="">':w.emoji?'<div class="big">'+esc(w.emoji)+'</div>':'';
+  app.innerHTML=topbar()+'<div class="scroll"><div class="card"><p class="lbl">מילה חדשה ✨</p>'+pic+'<div class="word">'+esc(w.en)+'</div><button class="spk" id="spk" aria-label="השמעה">🔊</button><div class="heword">'+esc(w.he)+'</div>'+(w.ex?'<p class="ex">'+esc(w.ex)+'</p>':'')+'</div></div><div class="foot"><button class="btn" id="nx">הבנתי, להמשך</button></div>';
+  bindTop();$('spk').onclick=function(){speak(w.en)};$('nx').onclick=function(){P(id).seen=1;save();go()};
+  speak(w.en);
+}
+var MSG_OK=['מעולה!','בדיוק!','יפה מאוד!','כל הכבוד!','נכון!'];
+function render(q){
+  if(q.type==='match')return renderMatch(q);
+  var w=byId[q.id],p=P(q.id),st={tries:0,done:false};
+  var body='',opts=[],ans,hint='',lbl='',auto=null;
+  function dist(n,key){return shuffle(WORDS.filter(function(x){return x.id!==w.id&&x[key]!==w[key]})).slice(0,n)}
+  var nd=Math.min(3,N-1);
+  if(q.type==='enHe'){lbl='מה פירוש המילה?';body='<div class="word">'+esc(w.en)+'</div><button class="spk sm" id="spk" aria-label="השמעה">🔊</button>';
+    opts=shuffle([w].concat(dist(nd,'he'))).map(function(x){return{id:x.id,t:x.he,ltr:false}});hint='מתחילה באות '+w.he.charAt(0);auto=w.en}
+  else if(q.type==='heEn'){lbl='איך אומרים באנגלית?';body='<div class="heword">'+esc(w.he)+'</div>';
+    opts=shuffle([w].concat(dist(nd,'en'))).map(function(x){return{id:x.id,t:x.en,ltr:true}});hint='מתחילה באות '+bdi(w.en.charAt(0).toUpperCase())}
+  else if(q.type==='listen'){lbl='מה שמעת?';body='<button class="spk" id="spk" aria-label="השמעה">🔊</button>';
+    opts=shuffle([w].concat(dist(nd,'en'))).map(function(x){return{id:x.id,t:x.en,ltr:true}});hint='מתחילה באות '+bdi(w.en.charAt(0).toUpperCase());auto=w.en}
+  else if(q.type==='pic'){lbl='איזו מילה מתאימה לתמונה?';body=w.img?'<img class="pic" src="'+esc(w.img)+'" alt="">':'<div class="big">'+esc(w.emoji)+'</div>';
+    opts=shuffle([w].concat(dist(nd,'en'))).map(function(x){return{id:x.id,t:x.en,ltr:true}});hint='מתחילה באות '+bdi(w.en.charAt(0).toUpperCase())}
+  else if(q.type==='fill'){lbl='איזו מילה משלימה את המשפט?';
+    var re=new RegExp('\\b'+w.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+    body='<p class="sent" id="sent">'+esc(w.ex).replace(new RegExp('\\b'+w.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'<span class="blank" id="bl">&nbsp;</span>')+'</p><button class="spk sm" id="spk" aria-label="השמעה">🔊</button>';
+    opts=shuffle([w].concat(dist(nd,'en'))).map(function(x){return{id:x.id,t:x.en,ltr:true}});hint='מתחילה באות '+bdi(w.en.charAt(0).toUpperCase())}
+  else if(q.type==='spell'){return renderSpell(q,w)}
+  else {lbl='את/ה מכירה את המילה?';body='<div class="word">'+esc(w.en)+'</div><button class="spk sm" id="spk" aria-label="השמעה">🔊</button>';opts=[{id:'y',t:'כן, ידעתי',ltr:false},{id:'n',t:'עוד לא',ltr:false}];ans='y';auto=w.en}
+  ans=ans||w.id;
+  var h=topbar()+'<div class="scroll"><div class="card"><p class="lbl">'+lbl+'</p>'+body+'<div class="opts">'+opts.map(function(o,i){return '<button class="opt'+(o.ltr?' en':'')+'" data-i="'+i+'">'+esc(o.t)+'</button>'}).join('')+'</div><div class="msg" id="msg" aria-live="polite"></div><div class="hint" id="hint"></div></div></div><div class="foot"><button class="btn" id="nx" hidden>המשך</button></div>';
+  app.innerHTML=h;bindTop();
+  if($('spk'))$('spk').onclick=function(){speak(w.en)};
+  if(auto)speak(auto);
+  var btns=Array.prototype.slice.call(app.querySelectorAll('.opt'));
+  function finishQ(){st.done=true;$('nx').hidden=false;R.total++;$('nx').onclick=function(){R.i++;go()}}
+  btns.forEach(function(b){b.onclick=function(){
+    if(st.done||b.disabled)return;var o=opts[+b.getAttribute('data-i')];
+    if(o.id===ans){b.classList.add('ok','pulse');chime();
+      if($('bl')){$('bl').textContent=w.en;$('bl').classList.add('on')}
+      if(st.tries===0)good(w.id);
+      $('msg').className='msg good';$('msg').textContent=st.tries===0?pick(MSG_OK):'יפה, הצלחת!';$('hint').textContent='';
+      speak(q.type==='fill'?w.ex:w.en);finishQ();
+      if(q.type==='flash'&&false){}
+    }else{
+      st.tries++;b.classList.add('no');b.disabled=true;
+      if(st.tries===1){bad(w.id);$('msg').className='msg try';$('msg').textContent='כמעט! נסי שוב';$('hint').innerHTML=hint;
+        if(q.type==='listen')speak(w.en)}
+      else{btns.forEach(function(x){var oo=opts[+x.getAttribute('data-i')];x.disabled=true;if(oo.id===ans)x.classList.add('ok')});
+        $('msg').className='msg try';$('msg').textContent='זו התשובה הנכונה. נפגוש אותה שוב בהמשך';$('hint').textContent='';speak(w.en);finishQ()}
+    }}});
+}
+function renderSpell(q,w){
+  var st={tries:0,done:false,pre:0},letters=w.en.toLowerCase().split('');
+  var tiles=[];function mk(){var t=shuffle(letters.map(function(c,i){return{c:c,i:i,used:false}}));
+    if(letters.length>1&&t.map(function(x){return x.c}).join('')===letters.join('')&&new Set(letters).size>1)return mk();return t}
+  tiles=mk();var cur=[];
+  app.innerHTML=topbar()+'<div class="scroll"><div class="card"><p class="lbl">סדרי את האותיות למילה</p><div class="heword">'+esc(w.he)+'</div><button class="spk sm" id="spk" aria-label="השמעה">🔊</button><div class="slots" id="slots"></div><div class="tiles" id="tiles"></div><button class="mini" id="bk">⌫ מחיקת אות</button><div class="msg" id="msg" aria-live="polite"></div><div class="hint" id="hint"></div></div></div><div class="foot"><button class="btn" id="nx" hidden>המשך</button></div>';
+  bindTop();$('spk').onclick=function(){speak(w.en)};speak(w.en);
+  function draw(cls){
+    $('slots').innerHTML=letters.map(function(c,i){var f=i<st.pre?letters[i]:cur[i-st.pre]&&cur[i-st.pre].c;return '<div class="slot'+(f?' f':'')+(cls?' '+cls:'')+'">'+(f?esc(f):'')+'</div>'}).join('');
+    $('tiles').innerHTML=tiles.map(function(t,k){return '<button class="tile" data-k="'+k+'"'+(t.used?' disabled':'')+'>'+esc(t.c)+'</button>'}).join('');
+    Array.prototype.forEach.call($('tiles').querySelectorAll('.tile'),function(b){b.onclick=function(){add(+b.getAttribute('data-k'))}});
+  }
+  function reset(){cur=[];tiles=mk();
+    if(st.pre){var left=letters.slice(0,st.pre);tiles=tiles.filter(function(t){var j=left.indexOf(t.c);if(j>=0){left.splice(j,1);return false}return true})}
+    draw()}
+  function add(k){if(st.done||tiles[k].used)return;tiles[k].used=true;cur.push(tiles[k]);draw();
+    if(st.pre+cur.length===letters.length)check()}
+  $('bk').onclick=function(){if(st.done||!cur.length)return;var t=cur.pop();t.used=false;draw()};
+  function fin(){st.done=true;R.total++;$('nx').hidden=false;$('nx').onclick=function(){R.i++;go()}}
+  function check(){
+    var word=letters.slice(0,st.pre).concat(cur.map(function(t){return t.c})).join('');
+    if(word===letters.join('')){draw('ok');chime();if(st.tries===0)good(w.id);
+      $('msg').className='msg good';$('msg').textContent=st.tries===0?pick(MSG_OK):'יפה, הצלחת!';$('hint').textContent='';speak(w.en);fin()}
+    else{st.tries++;
+      if(st.tries===1){bad(w.id);st.pre=1;$('msg').className='msg try';$('msg').textContent='כמעט! נסי שוב';$('hint').innerHTML='האות הראשונה כבר במקום';setTimeout(reset,500)}
+      else{st.pre=letters.length;cur=[];tiles.forEach(function(t){t.used=true});draw('ok');$('msg').className='msg try';$('msg').textContent='זו המילה הנכונה. נפגוש אותה שוב בהמשך';$('hint').textContent='';speak(w.en);fin()}}
+  }
+  draw();
+}
+function renderMatch(q){
+  var ws=q.ids.map(function(id){return byId[id]}),heO=shuffle(ws);
+  var st={wrong:{},done:0,sel:null,fin:false},n=ws.length;
+  app.innerHTML=topbar()+'<div class="scroll"><div class="card"><p class="lbl">חברי כל מילה לתרגום שלה</p><div class="mt" id="mt"><svg id="ln"></svg><div class="col">'+ws.map(function(w){return '<button class="mc en" data-id="'+esc(w.id)+'">'+esc(w.en)+'</button>'}).join('')+'</div><div class="col">'+heO.map(function(w){return '<button class="mc he" data-id="'+esc(w.id)+'">'+esc(w.he)+'</button>'}).join('')+'</div></div><div class="msg" id="msg" aria-live="polite"></div><div class="hint">גררי קו מהאנגלית לתרגום, או לחצי על שניהם</div></div></div><div class="foot"><button class="btn" id="nx" hidden>המשך</button></div>';
+  bindTop();
+  var mt=$('mt'),svg=$('ln'),NS='http://www.w3.org/2000/svg';
+  function card(cls,id){return mt.querySelector('.mc.'+cls+'[data-id="'+id+'"]')}
+  function pt(b,side){var r=b.getBoundingClientRect(),m=mt.getBoundingClientRect();return{x:(side==='r'?r.right:r.left)-m.left,y:r.top+r.height/2-m.top}}
+  function line(a,b,col){var l=document.createElementNS(NS,'line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('stroke',col);l.setAttribute('stroke-width','4');l.setAttribute('stroke-linecap','round');svg.appendChild(l);return l}
+  function lock(id){var a=card('en',id),b=card('he',id);a.classList.remove('sel');a.classList.add('locked');b.classList.add('locked');line(pt(a,'r'),pt(b,'l'),'#3fb08f');st.done++;
+    if(st.done===n){st.fin=true;R.total+=n;fanfareSoft();$('msg').className='msg good';$('msg').textContent='כל החיבורים נכונים!';$('nx').hidden=false;$('nx').onclick=function(){R.i++;go()}}}
+  function fanfareSoft(){chime()}
+  function attempt(enId,heId){
+    var a=card('en',enId);if(a.classList.contains('locked'))return;a.classList.remove('sel');st.sel=null;
+    if(enId===heId){if(!st.wrong[enId])good(enId);chime();lock(enId);speak(byId[enId].en)}
+    else{st.wrong[enId]=(st.wrong[enId]||0)+1;
+      var hb=card('he',heId);hb.classList.add('shake');a.classList.add('shake');setTimeout(function(){hb.classList.remove('shake');a.classList.remove('shake')},400);
+      if(st.wrong[enId]===1){bad(enId);$('msg').className='msg try';$('msg').textContent='כמעט! נסי שוב'}
+      else{$('msg').className='msg try';$('msg').textContent='החיבור הנכון הוסר לך. נפגוש אותה שוב בהמשך';lock(enId)}}
+  }
+  var drag=null,tmp=null;
+  Array.prototype.forEach.call(mt.querySelectorAll('.mc.en'),function(b){
+    b.addEventListener('pointerdown',function(e){if(b.classList.contains('locked')||st.fin)return;e.preventDefault();
+      Array.prototype.forEach.call(mt.querySelectorAll('.mc.en.sel'),function(x){x.classList.remove('sel')});
+      b.classList.add('sel');st.sel=b.getAttribute('data-id');speak(byId[st.sel].en);drag={b:b,from:pt(b,'r')};
+      tmp=line(drag.from,drag.from,'#9e53b9')});
+  });
+  window.onpointermove=function(e){if(!drag||!tmp)return;var m=mt.getBoundingClientRect();tmp.setAttribute('x2',e.clientX-m.left);tmp.setAttribute('y2',e.clientY-m.top)};
+  window.onpointerup=function(e){if(!drag)return;var d=drag;drag=null;if(tmp){svg.removeChild(tmp);tmp=null}
+    var el=document.elementFromPoint(e.clientX,e.clientY),hb=el&&el.closest&&el.closest('.mc.he');
+    if(hb&&!hb.classList.contains('locked')&&st.sel)attempt(st.sel,hb.getAttribute('data-id'))};
+  window.onpointercancel=function(){drag=null;if(tmp){svg.removeChild(tmp);tmp=null}};
+  Array.prototype.forEach.call(mt.querySelectorAll('.mc.he'),function(b){
+    b.onclick=function(){if(st.sel&&!b.classList.contains('locked'))attempt(st.sel,b.getAttribute('data-id'))}});
+}
+
+/* ===== סיכום ===== */
+function finish(){
+  window.onpointermove=window.onpointerup=window.onpointercancel=null;
+  var acc=R.total?Math.round(100*R.first/R.total):100;
+  var stars=acc>=90?3:acc>=60?2:1;
+  S.stars+=stars;S.rounds++;var prev=S.lastAcc;S.lastAcc=acc;save();fanfare();
+  var head=acc>=90?'סבב מושלם!':acc>=60?'יופי של סבב!':'התחלה טובה!';
+  var h='<div class="scroll"><div class="card" style="margin-top:12px"><div class="stars">'+'⭐'.repeat(stars)+'</div><div class="h1">'+head+'</div><p class="p">ענית נכון בניסיון הראשון על '+R.first+' מתוך '+R.total+'</p>';
+  if(prev!=null&&acc>prev)h+='<p class="p">השתפרת לעומת הסבב הקודם 📈</p>';
+  if(R.newLearned.length)h+='<p class="p">מילים שנלמדו בסבב הזה:</p><div class="chips">'+R.newLearned.map(function(id){return '<span class="chip">'+esc(byId[id].en)+'</span>'}).join('')+'</div>';
+  if(R.retired.length)h+='<p class="p">מילים ששלטת בהן לגמרי:</p><div class="chips">'+R.retired.map(function(id){return '<span class="chip">'+esc(byId[id].en)+'</span>'}).join('')+'</div>';
+  h+='<p class="p">סך הכול '+S.stars+' כוכבים ⭐</p></div></div><div class="foot"><button class="btn" id="again">סבב נוסף</button><button class="btn ghost" id="hm" style="margin-top:10px">למסך הראשי</button></div>';
+  app.innerHTML=h;$('again').onclick=function(){var any=WORDS.some(function(w){return !retired(P(w.id))});any?startRound():home()};$('hm').onclick=home;
+}
+home();
+</script>
+</body>
+</html>
